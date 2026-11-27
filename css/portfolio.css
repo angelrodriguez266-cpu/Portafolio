@@ -125,16 +125,16 @@
   padding-bottom: 7.5rem;
   position: relative;
   box-shadow: 0 0 70px rgba(0, 0, 0, 0.25);
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 1000px;
+  /* content-visibility: visible; */
+  /* contain-intrinsic-size: none; */
 }
 
 .portfolio-dark-section,
 .portfolio-bottom-cta {
   width: 100%;
   overflow-x: clip;
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 900px;
+  /* content-visibility: visible; */
+  /* contain-intrinsic-size: none; */
 }
 
 .logo-header > *,

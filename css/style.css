@@ -526,8 +526,8 @@ button {
 .projects-section {
   padding-top: 5rem;
   padding-bottom: 7rem;
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 750px;
+  /* content-visibility: visible; */
+  /* contain-intrinsic-size: none; */
 }
 
 .projects-grid {
@@ -693,8 +693,8 @@ button {
 .skills-section {
   padding-top: 5rem;
   padding-bottom: 7rem;
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 500px;
+  /* content-visibility: visible; */
+  /* contain-intrinsic-size: none; */
 }
 
 .carousel-container {
@@ -928,8 +928,8 @@ button {
 .experience-section {
   padding-top: 6.5rem;
   padding-bottom: 7rem;
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 600px;
+  /* content-visibility: visible; */
+  /* contain-intrinsic-size: none; */
 }
 
 .experience-track {
@@ -1097,8 +1097,8 @@ button {
 .contact-section {
   padding-top: 4rem;
   padding-bottom: 6rem;
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 500px;
+  /* content-visibility: visible; */
+  /* contain-intrinsic-size: none; */
 }
 
 .contact-layout {

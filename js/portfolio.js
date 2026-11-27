@@ -6,20 +6,28 @@
  */
 
 document.addEventListener("DOMContentLoaded", () => {
+  const safeRun = (fn, label) => {
+    try {
+      if (typeof fn === "function") fn();
+    } catch (err) {
+      console.warn(`[Init] Aviso al inicializar ${label}:`, err);
+    }
+  };
+
   // 1. TRANSICIÓN SUAVE DE ENTRADA DE PÁGINA
-  setupPageTransitions();
+  safeRun(setupPageTransitions, "setupPageTransitions");
 
   const renderAllPortfolioSections = () => {
-    setupHeroPhoto();
-    renderLogosSection();
-    renderSocialSection();
-    renderPostersSection();
-    renderVideoCarousel();
-    renderAnimationCarousel();
-    renderWebSection();
-    renderPhotographySection();
-    setupSmartVideoObserver();
-    setupPosterPreview();
+    safeRun(setupHeroPhoto, "setupHeroPhoto");
+    safeRun(renderLogosSection, "renderLogosSection");
+    safeRun(renderSocialSection, "renderSocialSection");
+    safeRun(renderPostersSection, "renderPostersSection");
+    safeRun(renderVideoCarousel, "renderVideoCarousel");
+    safeRun(renderAnimationCarousel, "renderAnimationCarousel");
+    safeRun(renderWebSection, "renderWebSection");
+    safeRun(renderPhotographySection, "renderPhotographySection");
+    safeRun(setupSmartVideoObserver, "setupSmartVideoObserver");
+    safeRun(setupPosterPreview, "setupPosterPreview");
   };
 
   // Renderizar contenido base de inmediato para que NUNCA aparezca la pantalla vacía
@@ -29,45 +37,44 @@ document.addEventListener("DOMContentLoaded", () => {
     typeof window.PortfolioSupabase !== "undefined" && window.PortfolioSupabase.isConfigured();
 
   // 2.1b CONFIGURAR LIGHTBOX GENERAL PARA TODAS LAS IMÁGENES (LOGOS, REDES, MOCKUPS)
-  setupGeneralImageLightbox();
+  safeRun(setupGeneralImageLightbox, "setupGeneralImageLightbox");
 
   // 2.2 CONFIGURAR CARRUSEL DE PÓSTERS (AUTOPLAY CONTINUO + CONTROL MANUAL)
-  setupPostersCarousel();
+  safeRun(setupPostersCarousel, "setupPostersCarousel");
 
   // 3. CONFIGURAR NAVBAR Y SCROLL SUAVE CON EASING
-  setupPortfolioNavbar();
-  setupSmoothAnchorScroll();
+  safeRun(setupPortfolioNavbar, "setupPortfolioNavbar");
+  safeRun(setupSmoothAnchorScroll, "setupSmoothAnchorScroll");
 
   // 4. CONFIGURAR CARRUSEL DE EDICIÓN DE VIDEO (INDEPENDIENTE)
-  setupIndependentCarousel({
-    trackWrapperId: "video-track-wrapper",
-    prevBtnId: "video-prev-btn",
-    nextBtnId: "video-next-btn",
-    step: 320
-  });
+  safeRun(() => {
+    setupIndependentCarousel({
+      trackWrapperId: "video-track-wrapper",
+      prevBtnId: "video-prev-btn",
+      nextBtnId: "video-next-btn",
+      step: 320
+    });
+  }, "setupIndependentCarousel (video)");
 
   // 5. CONFIGURAR CARRUSEL DE ANIMACIONES (INDEPENDIENTE)
-  setupIndependentCarousel({
-    trackWrapperId: "anim-track-wrapper",
-    prevBtnId: "anim-prev-btn",
-    nextBtnId: "anim-next-btn",
-    step: 320
-  });
+  safeRun(() => {
+    setupIndependentCarousel({
+      trackWrapperId: "anim-track-wrapper",
+      prevBtnId: "anim-prev-btn",
+      nextBtnId: "anim-next-btn",
+      step: 320
+    });
+  }, "setupIndependentCarousel (animaciones)");
 
   // 6. ANIMACIONES AL HACER SCROLL (AOS + Micro-interacciones, fallback nativo si offline)
   if (typeof window.PortfolioMotion !== "undefined") {
-    try {
-      window.PortfolioMotion.init();
-    } catch (err) {
-      console.warn("[PortfolioMotion] Fallback nativo activado:", err);
-      setupPortfolioScrollReveal();
-    }
+    safeRun(() => window.PortfolioMotion.init(), "PortfolioMotion.init");
   } else {
-    setupPortfolioScrollReveal();
+    safeRun(setupPortfolioScrollReveal, "setupPortfolioScrollReveal");
   }
 
   // 8. MICRO-INTERACCIONES TÁCTILES Y BOTONES
-  setupTactileButtons();
+  safeRun(setupTactileButtons, "setupTactileButtons");
 
   // 9. SINCRONIZACIÓN EN TIEMPO REAL CON SUPABASE
   if (hasSupabase) {

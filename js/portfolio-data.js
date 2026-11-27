@@ -522,3 +522,5 @@ const PORTFOLIO_PAGE_DATA = {
 if (typeof module !== "undefined" && module.exports) {
   module.exports = PORTFOLIO_PAGE_DATA;
 }
+
+if (typeof window !== 'undefined') window.PORTFOLIO_PAGE_DATA = PORTFOLIO_PAGE_DATA;
