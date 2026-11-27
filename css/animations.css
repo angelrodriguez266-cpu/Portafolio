@@ -1,0 +1,465 @@
+/* ==========================================================================
+   PORTAFOLIO & HOJA DE VIDA DIGITAL - MOTION DESIGN & MICRO-INTERACCIONES
+   Senior UI/UX Motion System — 60 FPS GPU-Accelerated (transform & opacity)
+   ========================================================================== */
+
+/* 1. CURVAS DE ACELERACIÓN NATURALES (MOTION TOKENS) */
+:root {
+  --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);        /* Curva editorial natural */
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);     /* Micro-spring controlado sin rebote exagerado */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);          /* Desaceleración suave */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);       /* Simetría continua */
+}
+
+/* 2. BARRA DE PROGRESO DE SCROLL (GPU scaleX) */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--cyan, #00A9C7) 0%, var(--purple, #5B1FE8) 55%, #A78BFA 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 9999;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* 3. TRANSICIÓN FLUIDA ENTRE PÁGINAS (Solo opacity para no romper position:fixed) */
+body {
+  opacity: 1;
+  transition: opacity 0.4s var(--ease-fluid);
+}
+
+body.page-entering {
+  opacity: 0;
+}
+
+body.page-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 4. REVELACIÓN AL SCROLLEAR (ESTRÍCTAMENTE GPU: solo opacity + transform, sin blur)
+   Cuando GSAP está activo (html.gsap-ready), GSAP controla los estados iniciales y finales.
+   Sin GSAP (fallback offline), las clases .reveal + .is-revealed mantienen la animación nativa. */
+html:not(.gsap-ready) .reveal {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition: opacity 0.7s var(--ease-fluid),
+              transform 0.7s var(--ease-fluid);
+}
+
+html:not(.gsap-ready) .reveal.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+html:not(.gsap-ready) .reveal-left {
+  opacity: 0;
+  transform: translate3d(-28px, 0, 0);
+  transition: opacity 0.75s var(--ease-fluid),
+              transform 0.75s var(--ease-fluid);
+}
+
+html:not(.gsap-ready) .reveal-left.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+html:not(.gsap-ready) .reveal-right {
+  opacity: 0;
+  transform: translate3d(28px, 0, 0);
+  transition: opacity 0.75s var(--ease-fluid),
+              transform 0.75s var(--ease-fluid);
+}
+
+html:not(.gsap-ready) .reveal-right.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Escalonado progresivo fallback (solo cuando GSAP no está cargado) */
+html:not(.gsap-ready) .stagger-1 { transition-delay: 0.06s; }
+html:not(.gsap-ready) .stagger-2 { transition-delay: 0.13s; }
+html:not(.gsap-ready) .stagger-3 { transition-delay: 0.20s; }
+html:not(.gsap-ready) .stagger-4 { transition-delay: 0.27s; }
+html:not(.gsap-ready) .stagger-5 { transition-delay: 0.34s; }
+html:not(.gsap-ready) .stagger-6 { transition-delay: 0.41s; }
+
+/* Soporte GPU para elementos con Parallax */
+.parallax-ambient,
+.parallax-media {
+  will-change: transform;
+}
+
+/* 5. MICRO-INTERACCIONES DE BOTONES (HOVER 1.02 / TAP 0.98 + SHIMMER) */
+.btn-white,
+.btn-cta,
+.btn-web-project,
+.email-box,
+.modal-link-btn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.32s var(--ease-fluid),
+              box-shadow 0.32s var(--ease-fluid),
+              background-color 0.28s var(--ease-fluid),
+              border-color 0.28s var(--ease-fluid),
+              color 0.28s var(--ease-fluid);
+  will-change: transform;
+}
+
+.btn-white:hover,
+.btn-cta:hover,
+.btn-web-project:hover,
+.modal-link-btn:hover {
+  transform: translate3d(0, -3px, 0) scale(1.02);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28),
+              0 0 24px rgba(91, 31, 232, 0.32);
+}
+
+.email-box:hover {
+  transform: translate3d(0, -2px, 0) scale(1.02);
+}
+
+/* Destello de luz suave (shimmer) al hacer hover */
+.btn-white::before,
+.btn-cta::before,
+.btn-web-project::before,
+.modal-link-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 75%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+  transform: skewX(-24deg);
+  transition: none;
+  pointer-events: none;
+}
+
+.btn-white:hover::before,
+.btn-cta:hover::before,
+.btn-web-project:hover::before,
+.modal-link-btn:hover::before {
+  left: 140%;
+  transition: left 0.75s var(--ease-expo);
+}
+
+/* Feedback táctil al presionar (:active -> scale 0.98) */
+.btn-white:active,
+.btn-cta:active,
+.btn-web-project:active,
+.email-box:active,
+.modal-link-btn:active {
+  transform: translate3d(0, 0, 0) scale(0.98) !important;
+  transition: transform 0.12s var(--ease-fluid);
+}
+
+/* Ripple interactivo al pulsar */
+.click-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(91, 31, 232, 0.24);
+  transform: scale(0);
+  animation: rippleExpand 0.55s var(--ease-expo) forwards;
+  pointer-events: none;
+}
+
+@keyframes rippleExpand {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* 6. MICRO-INTERACCIONES DE TARJETAS & GLOW REACTIVO AL CURSOR */
+.project-card,
+.skill-card,
+.experience-card,
+.media-vertical-card,
+.web-preview-card,
+.gallery-thumb-card,
+.gallery-wide-card,
+.poster-card {
+  position: relative;
+  transition: transform 0.38s var(--ease-fluid),
+              box-shadow 0.38s var(--ease-fluid),
+              border-color 0.32s var(--ease-fluid),
+              background-color 0.32s var(--ease-fluid);
+}
+
+.project-card:hover,
+.skill-card:hover,
+.experience-card:hover,
+.media-vertical-card:hover,
+.web-preview-card:hover,
+.gallery-thumb-card:hover,
+.gallery-wide-card:hover,
+.poster-card:hover {
+  will-change: transform;
+}
+
+/* Halo reactivo sutil siguiendo el puntero en tarjetas oscuras/claras */
+.motion-glow-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    360px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(0, 169, 199, 0.16),
+    rgba(91, 31, 232, 0.08) 45%,
+    transparent 75%
+  );
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-fluid);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.motion-glow-card:hover::after {
+  opacity: 1;
+}
+
+.project-card:hover {
+  transform: translate3d(0, -7px, 0) scale(1.02);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.38),
+              0 0 32px rgba(91, 31, 232, 0.22);
+  transition-duration: 0.32s !important;
+}
+
+.project-card:active {
+  transform: translate3d(0, -2px, 0) scale(0.98);
+  transition-duration: 0.12s !important;
+}
+
+/* Flecha elástica en tarjetas de proyecto */
+.project-card .project-arrow svg {
+  transition: transform 0.35s var(--ease-spring), stroke 0.28s ease;
+}
+
+.project-card:hover .project-arrow svg {
+  transform: translate3d(4px, -4px, 0) scale(1.12);
+  stroke: var(--purple, #5B1FE8);
+}
+
+/* Habilidades */
+.skill-card:hover {
+  transform: translate3d(0, -6px, 0) scale(1.02);
+  border-color: rgba(0, 169, 199, 0.45);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.34),
+              0 0 22px rgba(0, 169, 199, 0.24);
+  transition-duration: 0.32s !important;
+}
+
+.skill-card:active {
+  transform: translate3d(0, -2px, 0) scale(0.98);
+  transition-duration: 0.12s !important;
+}
+
+.skill-card .skill-icon-badge {
+  transition: transform 0.38s var(--ease-spring), box-shadow 0.35s var(--ease-fluid);
+}
+
+.skill-card:hover .skill-icon-badge {
+  transform: scale(1.08) rotate(-3deg);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Experiencia */
+.experience-card:hover {
+  transform: translate3d(0, -7px, 0) scale(1.02);
+  box-shadow: 0 26px 50px rgba(0, 0, 0, 0.36),
+              0 0 28px rgba(255, 255, 255, 0.14);
+  transition-duration: 0.32s !important;
+}
+
+.experience-card:active {
+  transform: translate3d(0, -2px, 0) scale(0.98);
+  transition-duration: 0.12s !important;
+}
+
+/* Tarjetas de video, animaciones y pósters */
+.media-vertical-card:hover {
+  transform: translate3d(0, -8px, 0) scale(1.02);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.48),
+              0 0 36px rgba(91, 31, 232, 0.32);
+  transition-duration: 0.32s !important;
+}
+
+.media-vertical-card:active {
+  transform: translate3d(0, -2px, 0) scale(0.98);
+  transition-duration: 0.12s !important;
+}
+
+.media-vertical-card .media-play-badge {
+  transition: transform 0.38s var(--ease-spring), background-color 0.3s var(--ease-fluid);
+}
+
+.media-vertical-card:hover .media-play-badge {
+  transform: translate(-50%, -50%) scale(1.15);
+}
+
+/* Filas de contacto con deslizamiento sutil */
+.contact-item-row {
+  transition: transform 0.3s var(--ease-fluid), color 0.3s var(--ease-fluid);
+  will-change: transform;
+}
+
+.contact-item-row:hover {
+  transform: translate3d(6px, 0, 0);
+}
+
+.contact-item-row:active {
+  transform: translate3d(2px, 0, 0) scale(0.98);
+}
+
+/* 7. BOTONES DE CARRUSEL */
+.carousel-btn {
+  transition: transform 0.32s var(--ease-spring),
+              background-color 0.28s var(--ease-fluid),
+              border-color 0.28s var(--ease-fluid),
+              box-shadow 0.32s var(--ease-fluid);
+  will-change: transform;
+}
+
+.carousel-btn:hover:not(:disabled) {
+  transform: scale(1.1);
+  box-shadow: 0 8px 22px rgba(91, 31, 232, 0.38);
+}
+
+.carousel-btn:active:not(:disabled) {
+  transform: scale(0.94);
+  transition-duration: 0.1s;
+}
+
+/* 8. ENLACES DE NAVEGACIÓN & MODALES REFINADOS */
+.nav-link {
+  transition: color 0.28s var(--ease-fluid), transform 0.28s var(--ease-fluid);
+}
+
+.nav-link::after {
+  transition: width 0.35s var(--ease-fluid), left 0.35s var(--ease-fluid);
+}
+
+.project-modal,
+.gallery-lightbox,
+.poster-lightbox {
+  transition: opacity 0.35s var(--ease-fluid), visibility 0.35s var(--ease-fluid);
+}
+
+.modal-dialog,
+.poster-lightbox-dialog {
+  transition: transform 0.42s var(--ease-fluid), opacity 0.35s var(--ease-fluid);
+  will-change: transform, opacity;
+}
+
+/* 9. AMBIENT MOTION (FLOTACIÓN ORGÁNICA CONTINUA - SOLO GPU) */
+@keyframes floatAmbient {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(-1.2deg);
+  }
+}
+
+@keyframes pulseAmbientOrb {
+  0%, 100% {
+    opacity: 0.75;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(12px, -16px, 0) scale(1.08);
+  }
+}
+
+.ambient-hero-purple {
+  animation: pulseAmbientOrb 9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.ambient-about-cyan {
+  animation: pulseAmbientOrb 11s ease-in-out infinite reverse;
+  will-change: transform, opacity;
+}
+
+.ambient-mid-purple {
+  animation: pulseAmbientOrb 13s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.education-cap-img {
+  animation: floatAmbient 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Entrada escalonada fluida de la Pantalla de Bienvenida (GPU) */
+@keyframes introFadeUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.intro-screen .intro-badge {
+  opacity: 0;
+  animation: introFadeUp 0.75s var(--ease-fluid) 0.08s forwards;
+}
+
+.intro-screen .intro-title {
+  opacity: 0;
+  animation: introFadeUp 0.85s var(--ease-fluid) 0.18s forwards;
+}
+
+.intro-screen .intro-role {
+  opacity: 0;
+  animation: introFadeUp 0.8s var(--ease-fluid) 0.30s forwards;
+}
+
+.intro-screen .intro-subtitle {
+  opacity: 0;
+  animation: introFadeUp 0.8s var(--ease-fluid) 0.42s forwards;
+}
+
+.intro-screen .intro-action {
+  opacity: 0;
+  animation: introFadeUp 0.8s var(--ease-fluid) 0.54s forwards;
+}
+
+/* 10. ACCESIBILIDAD: PREFERENCIA DE MOVIMIENTO REDUCIDO */
+@media (prefers-reduced-motion: reduce) {
+  .intro-screen .intro-badge,
+  .intro-screen .intro-title,
+  .intro-screen .intro-role,
+  .intro-screen .intro-subtitle,
+  .intro-screen .intro-action {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal,
+  .reveal-left,
+  .reveal-right {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .scroll-progress-bar {
+    display: none !important;
+  }
+}

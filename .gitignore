@@ -1,0 +1,14 @@
+# Dependencias
+node_modules/
+
+# Variables de entorno locales y archivo inyectado en build
+.env
+.env.local
+.env.*.local
+js/env-config.js
+
+# Artefactos de sistema y Vercel
+.vercel/
+.DS_Store
+Thumbs.db
+*.log

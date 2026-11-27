@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0B071F">
+  <title>Acceso Administrador | Angel Rodríguez CMS</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/style.css?v=5">
+  <link rel="stylesheet" href="/css/animations.css?v=4">
+  <link rel="stylesheet" href="/css/auth.css?v=1">
+</head>
+<body class="auth-page">
+
+  <div class="intro-glow intro-glow-purple" aria-hidden="true"></div>
+  <div class="intro-glow intro-glow-cyan" aria-hidden="true"></div>
+
+  <main class="auth-card" role="main">
+    <div class="auth-brand-header">
+      <div class="auth-badge">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Panel Administrativo</span>
+      </div>
+      <h1 class="auth-title">Iniciar sesión</h1>
+      <p class="auth-subtitle">Acceso exclusivo para gestionar la hoja de vida y el portafolio.</p>
+    </div>
+
+    <div class="auth-alert" id="auth-alert" role="alert" aria-live="polite">
+      <span id="auth-alert-text"></span>
+    </div>
+
+    <form class="auth-form" id="login-form" novalidate>
+      <div class="auth-field">
+        <label for="login-email" class="auth-label">Correo electrónico</label>
+        <div class="auth-input-wrap">
+          <input
+            type="email"
+            id="login-email"
+            class="auth-input"
+            placeholder="admin@tudominio.com"
+            autocomplete="email"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="auth-field">
+        <label for="login-password" class="auth-label">Contraseña</label>
+        <div class="auth-input-wrap">
+          <input
+            type="password"
+            id="login-password"
+            class="auth-input has-toggle"
+            placeholder="••••••••••••"
+            autocomplete="current-password"
+            required
+          />
+          <button type="button" class="auth-pw-toggle" id="toggle-password-btn" aria-label="Mostrar u ocultar contraseña">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="pw-eye-icon">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-cta auth-submit-btn" id="login-submit-btn">
+        <span id="login-submit-text">Entrar al panel</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M13 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </form>
+
+    <div class="auth-footer-links">
+      <a href="/" class="auth-back-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        <span>Volver al portafolio público</span>
+      </a>
+    </div>
+  </main>
+
+  <script src="/js/vendor/supabase.js"></script>
+  <script>
+    if (typeof window.supabase === "undefined") {
+      document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"><\/script>');
+    }
+  </script>
+  <script src="/js/env-config.js"></script>
+  <script src="/js/supabase-client.js?v=1"></script>
+  <script src="/js/auth-guard.js?v=1"></script>
+  <script src="/js/login.js?v=1"></script>
+</body>
+</html>

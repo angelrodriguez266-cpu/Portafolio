@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 700" width="100%" height="100%">
+  <defs>
+    <linearGradient id="p1-grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5B1FE8"/>
+      <stop offset="60%" stop-color="#142D7A"/>
+      <stop offset="100%" stop-color="#00A9C7"/>
+    </linearGradient>
+    <linearGradient id="p1-glow" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00A9C7" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#5B1FE8" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="p1-sphere" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="25%" stop-color="#00F0FF"/>
+      <stop offset="70%" stop-color="#5B1FE8"/>
+      <stop offset="100%" stop-color="#0B071F"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Fondo base del póster 50 x 70 -->
+  <rect width="500" height="700" fill="#0B071F"/>
+  <rect x="18" y="18" width="464" height="664" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+
+  <!-- Marcas de corte de impresión (Crop marks 50x70) -->
+  <path d="M 10 18 L 18 18 M 18 10 L 18 18 M 482 18 L 490 18 M 482 10 L 482 18 M 10 682 L 18 682 M 18 682 L 18 690 M 482 682 L 490 682 M 482 682 L 482 690" stroke="#00A9C7" stroke-width="1.5" opacity="0.6"/>
+
+  <!-- Encabezado editorial -->
+  <text x="36" y="56" fill="#8E8AA0" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="11" letter-spacing="3">POSTER SERIE 01 // 500 × 700 MM</text>
+  <text x="464" y="56" text-anchor="end" fill="#00A9C7" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="11" letter-spacing="2">50 × 70 CM</text>
+  <line x1="36" y1="68" x2="464" y2="68" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+
+  <!-- Esfera geométrica 3D central -->
+  <circle cx="250" cy="310" r="140" fill="url(#p1-sphere)" opacity="0.95"/>
+  <circle cx="250" cy="310" r="175" fill="none" stroke="#5B1FE8" stroke-width="1.5" stroke-dasharray="4 6" opacity="0.5"/>
+  <circle cx="250" cy="310" r="205" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+
+  <!-- Retícula y tipografía monolítica -->
+  <g font-family="'Plus Jakarta Sans', sans-serif">
+    <text x="36" y="145" fill="#FFFFFF" font-weight="900" font-size="52" letter-spacing="-2">TYPO</text>
+    <text x="36" y="195" fill="url(#p1-grad1)" font-weight="900" font-size="52" letter-spacing="-2">GRAPHIC</text>
+    <text x="36" y="245" fill="none" stroke="#FFFFFF" stroke-width="1.5" font-weight="900" font-size="52" letter-spacing="-2">SPACE</text>
+
+    <!-- Bloque de contenido técnico -->
+    <text x="36" y="490" fill="#FFFFFF" font-weight="800" font-size="18" letter-spacing="-0.5">EXPOSICIÓN DE DISEÑO</text>
+    <text x="36" y="515" fill="#C8C5DB" font-weight="400" font-size="12" letter-spacing="0.5">ESTRUCTURAS RETICULARES &amp; MODULARIDAD</text>
+
+    <text x="36" y="555" fill="#8E8AA0" font-size="11" line-height="1.5">
+      <tspan x="36" dy="0">Exploración visual entre tensión, contraste y equilibrio.</tspan>
+      <tspan x="36" dy="16">Impresión en papel satinado de alto gramaje 250 g/m².</tspan>
+      <tspan x="36" dy="16">Edición limitada numerada para formato B2.</tspan>
+    </text>
+
+    <!-- Código de barras / detalle editorial inferior -->
+    <line x1="36" y1="620" x2="464" y2="620" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+    
+    <g fill="#00A9C7" opacity="0.8">
+      <rect x="36" y="632" width="2" height="24"/>
+      <rect x="42" y="632" width="4" height="24"/>
+      <rect x="50" y="632" width="1" height="24"/>
+      <rect x="55" y="632" width="3" height="24"/>
+      <rect x="62" y="632" width="6" height="24"/>
+      <rect x="72" y="632" width="2" height="24"/>
+      <rect x="78" y="632" width="4" height="24"/>
+      <rect x="86" y="632" width="1" height="24"/>
+      <rect x="91" y="632" width="5" height="24"/>
+      <rect x="100" y="632" width="2" height="24"/>
+    </g>
+
+    <text x="120" y="648" fill="#8E8AA0" font-size="10" font-weight="600" letter-spacing="1">REF: ARU-POSTER-01 // CMYK 300 DPI</text>
+    <text x="464" y="648" text-anchor="end" fill="#FFFFFF" font-size="12" font-weight="800">ANGEL RODRÍGUEZ</text>
+  </g>
+</svg>

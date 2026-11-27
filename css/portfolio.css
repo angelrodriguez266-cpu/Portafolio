@@ -1,0 +1,1610 @@
+/* ==========================================================================
+   PORTAFOLIO - ESTILOS DEDICADOS (PORTFOLIO.CSS)
+   Inspirado fielmente en la dirección visual de "Portafolio.png"
+   ========================================================================== */
+
+/* 1. HERO ESPECÍFICO DE PORTAFOLIO */
+.portfolio-hero {
+  padding-top: 8.5rem;
+  padding-bottom: 5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.portfolio-hero .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Título enorme en cursiva ligera y elegante según la referencia */
+.portfolio-hero-title {
+  font-family: var(--font-main);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(3.8rem, 9.5vw, 7.8rem);
+  letter-spacing: -0.015em;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: 2.5rem;
+  position: relative;
+  z-index: 3;
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  text-align: center;
+  width: 100%;
+}
+
+/* Placeholder rectangular vertical para foto detrás/debajo del título - CENTRADO */
+.portfolio-hero-wireframe {
+  width: clamp(260px, 32vw, 380px);
+  height: clamp(340px, 42vw, 480px);
+  border-radius: 18px;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  overflow: hidden;
+  margin: 0 auto;
+  transition: transform var(--transition-medium), border-color var(--transition-medium);
+}
+
+.portfolio-hero-wireframe.has-photo::before {
+  display: none;
+}
+
+.portfolio-hero-wireframe .hero-user-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+  display: none;
+  filter: contrast(1.06) brightness(1.03) saturate(1.08);
+  transition: transform var(--transition-medium), filter var(--transition-medium);
+}
+
+.portfolio-hero-wireframe:hover .hero-user-photo {
+  transform: scale(1.03);
+  filter: contrast(1.1) brightness(1.05) saturate(1.12);
+}
+
+.portfolio-hero-wireframe.has-photo .hero-user-photo {
+  display: block;
+}
+
+.portfolio-hero-wireframe.has-photo .wireframe-label {
+  display: none;
+}
+
+.portfolio-hero-wireframe:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Líneas diagonales de referencia wireframe (como en la imagen guía) */
+.portfolio-hero-wireframe::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    linear-gradient(to top right, transparent calc(50% - 1px), rgba(255, 255, 255, 0.12) 50%, transparent calc(50% + 1px)),
+    linear-gradient(to bottom right, transparent calc(50% - 1px), rgba(255, 255, 255, 0.12) 50%, transparent calc(50% + 1px));
+  pointer-events: none;
+}
+
+.portfolio-hero-wireframe .wireframe-label {
+  position: relative;
+  z-index: 2;
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.75);
+  letter-spacing: 0.05em;
+  background-color: rgba(18, 11, 46, 0.7);
+  padding: 0.5rem 1.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* 2. SECCIÓN CLARA / BLANCA (LOGOS Y REDES) */
+.light-theme-section {
+  background-color: #FFFFFF;
+  color: #111111;
+  width: 100%;
+  overflow-x: clip;
+  padding-top: 6.5rem;
+  padding-bottom: 7.5rem;
+  position: relative;
+  box-shadow: 0 0 70px rgba(0, 0, 0, 0.25);
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 1000px;
+}
+
+.portfolio-dark-section,
+.portfolio-bottom-cta {
+  width: 100%;
+  overflow-x: clip;
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 900px;
+}
+
+.logo-header > *,
+.social-block > *,
+.web-project-block > *,
+.mosaic-row-dual > *,
+.posters-carousel-container,
+.posters-track-wrapper {
+  min-width: 0;
+}
+
+.light-theme-section .section-label {
+  color: #111111;
+  font-weight: 800;
+  font-size: 1.25rem;
+  margin-bottom: 4.5rem;
+}
+
+/* 3. BLOQUES DE LOGOS (COMPOSICIÓN DE REFERENCIA) */
+.logos-container {
+  display: flex;
+  flex-direction: column;
+  gap: 7rem;
+}
+
+.logo-block {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+/* Encabezado del proyecto: Foto circular/oval + Texto */
+.logo-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 4.5rem;
+}
+
+.logo-header.inverted {
+  direction: rtl;
+}
+
+.logo-header.inverted > * {
+  direction: ltr;
+}
+
+/* Placeholder ovalado vertical en la sección clara (color gris pizarra) */
+.oval-photo-placeholder {
+  width: clamp(200px, 25vw, 290px);
+  height: clamp(280px, 33vw, 380px);
+  border-radius: 9999px;
+  background-color: #2D2C30;
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.18);
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--transition-medium);
+  cursor: pointer;
+}
+
+/* Cuando tiene imagen real en redes, usar formato rectangular con bordes redondeados */
+.oval-photo-placeholder.has-image {
+  border-radius: 24px;
+  width: clamp(240px, 30vw, 360px);
+  height: auto;
+  aspect-ratio: 4 / 5;
+}
+
+.oval-photo-placeholder:hover {
+  transform: scale(1.02);
+}
+
+.oval-photo-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Logo principal con contain para ver el logo completo */
+.oval-photo-placeholder.logo-contain img {
+  object-fit: contain;
+  padding: 1.5rem;
+}
+
+/* Textos editoriales en sección clara */
+.project-editorial-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.editorial-title {
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: #111111;
+}
+
+.editorial-desc {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #4A4A55;
+  max-width: 500px;
+}
+
+/* ==========================================================================
+   2.1 MOSAICO EDITORIAL NØCTURNA® (SECCIÓN LOGOS SIN ESPACIOS VACÍOS)
+   ========================================================================== */
+.nocturna-mosaic-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+
+.mosaic-row-dual {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.75rem;
+  align-items: stretch;
+}
+
+.mosaic-card {
+  border-radius: 24px;
+  background-color: #262529;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  position: relative;
+  transition: transform var(--transition-medium), box-shadow var(--transition-medium);
+  cursor: pointer;
+}
+
+.mosaic-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.22);
+}
+
+.mosaic-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mosaic-card.contain-fit img {
+  object-fit: contain;
+  padding: 1.5rem;
+}
+
+/* Mockup principal amplio y vertical para apreciarse en su totalidad */
+.mockup-hero-card {
+  min-height: clamp(380px, 45vw, 560px);
+}
+
+.mosaic-subcol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.logo-subcard {
+  flex: 1;
+  min-height: 200px;
+}
+
+.mood-subcard {
+  flex: 1.35;
+  min-height: 260px;
+}
+
+/* Encabezado intermedio sutil */
+.mosaic-subheading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 0.5rem;
+}
+
+.mosaic-label {
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #888894;
+}
+
+/* Grilla de 4 piezas (Mockup Camisa + 3 Posts editoriales completos) */
+.mosaic-grid-posts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.post-card {
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  border-radius: 20px;
+}
+
+.post-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 992px) {
+  .mosaic-row-dual {
+    grid-template-columns: 1fr;
+  }
+  .mosaic-grid-posts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 580px) {
+  .mosaic-grid-posts {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Composición de imágenes: retícula flexible de galería */
+.logo-gallery-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.gallery-top-trio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+/* Fila extra de posts/imágenes adicionales */
+.gallery-extra-row {
+  margin-top: 0;
+}
+
+.gallery-thumb-card img,
+.gallery-wide-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-thumb-card.contain-fit img,
+.gallery-wide-card.contain-fit img {
+  object-fit: contain;
+  padding: 1rem;
+}
+
+.gallery-thumb-card {
+  height: clamp(140px, 18vw, 210px);
+  border-radius: 20px;
+  background-color: #262529;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  position: relative;
+  transition: transform var(--transition-medium), box-shadow var(--transition-medium);
+  cursor: pointer;
+}
+
+/* Tarjetas que muestran posts cuadrados o imágenes que necesitan verse completas */
+.gallery-extra-row .gallery-thumb-card {
+  height: clamp(200px, 24vw, 320px);
+}
+
+.gallery-thumb-card.is-vertical {
+  height: clamp(340px, 42vw, 480px);
+}
+
+.gallery-thumb-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.2);
+}
+
+.gallery-wide-card {
+  height: clamp(180px, 24vw, 290px);
+  width: 100%;
+  border-radius: 22px;
+  background-color: #262529;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  position: relative;
+  transition: transform var(--transition-medium), box-shadow var(--transition-medium);
+  cursor: pointer;
+}
+
+.gallery-wide-card.is-vertical {
+  height: clamp(360px, 46vw, 540px);
+}
+
+.gallery-wide-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.2);
+}
+
+/* 4. SECCIÓN REDES (RITMO ALTERNADO CONTINUO) */
+.social-container {
+  display: flex;
+  flex-direction: column;
+  gap: 5.5rem;
+}
+
+.social-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 4.5rem;
+}
+
+.social-block.inverted {
+  direction: rtl;
+}
+
+.social-block.inverted > * {
+  direction: ltr;
+}
+
+/* 5. SECCIONES OSCURAS DEL PORTAFOLIO */
+.portfolio-dark-section {
+  padding-top: 6.5rem;
+  padding-bottom: 7rem;
+  position: relative;
+}
+
+.portfolio-dark-section .section-label {
+  color: var(--white);
+  font-weight: 800;
+  font-size: 1.25rem;
+  margin-bottom: 4rem;
+}
+
+/* 6. TARJETAS VERTICALES DE CARRUSEL (VIDEO Y ANIMACIONES) */
+.media-carousel-track {
+  display: flex;
+  gap: 1.75rem;
+  transition: transform var(--transition-medium);
+}
+
+.media-vertical-card {
+  flex: 0 0 calc((100% - 3.5rem) / 3);
+  min-width: 250px;
+  height: clamp(360px, 45vw, 490px);
+  border-radius: 24px;
+  background-color: #1E1B28;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 2rem 1.75rem;
+  color: var(--white);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+  transition: transform var(--transition-medium), border-color var(--transition-medium), box-shadow var(--transition-medium);
+  cursor: pointer;
+}
+
+.media-vertical-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 28px 60px rgba(91, 31, 232, 0.3);
+}
+
+.media-card-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.media-vertical-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15, 12, 25, 0.88) 0%, rgba(15, 12, 25, 0.3) 50%, rgba(15, 12, 25, 0.1) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Play badge decorativo para video/animación */
+.media-play-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.media-vertical-card:hover .media-play-badge {
+  transform: translate(-50%, -50%) scale(1.1);
+  background-color: var(--purple);
+  border-color: var(--purple);
+}
+
+.media-card-info {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.media-card-cat {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cyan);
+}
+
+.media-card-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--white);
+}
+
+/* 7. SECCIÓN MAQUETACIÓN WEB (BLOQUES ALTERNADOS OSCUROS) */
+.web-projects-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6.5rem;
+}
+
+.web-project-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 5rem;
+}
+
+.web-project-block.inverted {
+  direction: rtl;
+}
+
+.web-project-block.inverted > * {
+  direction: ltr;
+}
+
+/* Tarjeta de preview web grande y vertical según referencia */
+.web-preview-card {
+  width: 100%;
+  max-width: 440px;
+  height: clamp(380px, 46vw, 530px);
+  border-radius: 28px;
+  background-color: #24222C;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  margin-right: auto;
+  transition: transform var(--transition-medium), border-color var(--transition-medium);
+}
+
+.web-preview-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.web-preview-card.web-preview-contain {
+  padding: 2.5rem;
+  background: radial-gradient(circle at center, #1b1438 0%, #0d0921 100%);
+}
+
+.web-preview-card.web-preview-contain img {
+  object-fit: contain;
+  max-width: 88%;
+  max-height: 88%;
+}
+
+.web-preview-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.web-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.web-title {
+  font-size: clamp(2.1rem, 3.8vw, 3rem);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--white);
+}
+
+.web-subtitle {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--cyan);
+  letter-spacing: 0.01em;
+}
+
+.web-desc {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  max-width: 500px;
+}
+
+/* Botón Ver Proyecto (como en la referencia: rectángulo blanco con texto oscuro) */
+.btn-web-project {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--white);
+  color: var(--dark-text);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.85rem 2.25rem;
+  border-radius: 6px;
+  width: fit-content;
+  letter-spacing: -0.01em;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  transition: transform var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.btn-web-project:hover {
+  background-color: #EAEAEA;
+  transform: translateY(-2px);
+  box-shadow: 0 15px 35px rgba(255, 255, 255, 0.15);
+}
+
+/* 8. CTA FINAL Y RETORNO */
+.portfolio-bottom-cta {
+  padding-top: 5rem;
+  padding-bottom: 7rem;
+  text-align: center;
+  position: relative;
+}
+
+.portfolio-cta-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.portfolio-cta-title {
+  font-size: clamp(2.8rem, 6vw, 4.4rem);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  color: var(--white);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+/* 9. RESPONSIVE DESIGN ESPECÍFICO PARA PORTAFOLIO */
+@media (max-width: 868px) {
+  .logo-header,
+  .logo-header.inverted,
+  .social-block,
+  .social-block.inverted,
+  .web-project-block,
+  .web-project-block.inverted {
+    grid-template-columns: 1fr;
+    direction: ltr;
+    text-align: center;
+    gap: 2.75rem;
+  }
+
+  .project-editorial-info,
+  .web-info-col {
+    align-items: center;
+  }
+
+  .editorial-desc,
+  .web-desc {
+    text-align: center;
+  }
+
+  .oval-photo-placeholder {
+    width: 220px;
+    height: 310px;
+  }
+
+  .gallery-top-trio {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .gallery-thumb-card {
+    height: 180px;
+  }
+
+  .media-vertical-card {
+    flex: 0 0 calc((100% - 1.75rem) / 2);
+    min-width: 220px;
+    height: 420px;
+  }
+}
+
+@media (max-width: 540px) {
+  .portfolio-hero-title {
+    font-size: 3.4rem;
+  }
+
+  .portfolio-hero-wireframe {
+    width: 240px;
+    height: 320px;
+  }
+
+  .media-vertical-card {
+    flex: 0 0 85%;
+    min-width: 220px;
+    height: 390px;
+  }
+
+  .web-preview-card {
+    max-width: 100%;
+    height: 340px;
+  }
+
+  .btn-web-project {
+    width: 100%;
+    max-width: 260px;
+  }
+}
+
+/* ==========================================================================
+   10. SECCIÓN POSTERS (FORMATO ESTÁNDAR 50 × 70 CM / PROPORCIÓN 5:7)
+   ========================================================================== */
+.posters-section {
+  padding-top: 6rem;
+  padding-bottom: 7rem;
+  position: relative;
+}
+
+.section-editorial-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 4rem auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.badge-pill-cyan {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 1.1rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  background: rgba(0, 169, 199, 0.12);
+  border: 1px solid rgba(0, 169, 199, 0.35);
+  border-radius: 999px;
+  box-shadow: 0 0 20px rgba(0, 169, 199, 0.15);
+}
+
+.section-intro-desc {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  text-wrap: balance;
+}
+
+/* Carrusel de Posters (Horizontal para 12 piezas con autoplay y navegación manual) */
+.posters-carousel-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.posters-track-wrapper {
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  width: 100%;
+  padding: 1.25rem 0.5rem 1.75rem 0.5rem;
+  cursor: grab;
+  user-select: none;
+}
+
+.posters-track-wrapper:active {
+  cursor: grabbing;
+}
+
+.posters-track-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.posters-carousel-track {
+  display: flex;
+  gap: 1.75rem;
+  align-items: stretch;
+  width: max-content;
+}
+
+/* Tarjeta individual de Póster en el carrusel */
+.poster-card {
+  flex: 0 0 clamp(240px, 24vw, 290px);
+  min-width: 230px;
+  flex-shrink: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  padding: 1.15rem;
+  cursor: pointer;
+  transition: transform var(--transition-medium), border-color var(--transition-medium), box-shadow var(--transition-medium);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+  outline: none;
+}
+
+.poster-card:hover,
+.poster-card:focus-visible {
+  transform: translateY(-8px);
+  border-color: rgba(0, 169, 199, 0.5);
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.6), 0 0 35px rgba(0, 169, 199, 0.22);
+}
+
+
+
+/* MARCO MATEMÁTICO EXACTO 50 X 70 CM (aspect-ratio: 5 / 7)
+   Esto asegura que el póster jamás se deforme o se estire */
+.poster-frame {
+  width: 100%;
+  aspect-ratio: 5 / 7;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  background-color: #05030A;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Imagen del póster con renderizado impecable sin distorsión */
+.poster-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), filter 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.poster-card:hover .poster-img {
+  transform: scale(1.045);
+}
+
+/* Badge con etiqueta de dimensiones */
+.poster-aspect-tag {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(11, 7, 31, 0.85);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 2;
+  letter-spacing: 0.03em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Overlay interactivo en el póster que aparece al pasar el cursor */
+.poster-overlay-preview {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(11, 7, 31, 0.92) 0%, rgba(11, 7, 31, 0.35) 50%, rgba(11, 7, 31, 0.15) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 3;
+}
+
+.poster-card:hover .poster-overlay-preview {
+  opacity: 1;
+}
+
+.poster-preview-btn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #FFFFFF;
+  color: #111111;
+  font-weight: 800;
+  font-size: 0.82rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: 999px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  transform: translateY(12px);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
+}
+
+.poster-card:hover .poster-preview-btn-pill {
+  transform: translateY(0);
+}
+
+/* Información del póster debajo del marco */
+.poster-info {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.poster-category {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--cyan);
+}
+
+.poster-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  line-height: 1.25;
+}
+
+.poster-desc-brief {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   11. PREVIEW FLOTANTE DINÁMICO (HOVER CURSOR PREVIEW)
+   Sigue al cursor con interpolación suave mostrando el póster en alta calidad
+   ========================================================================== */
+.poster-floating-preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 2500;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 0, 0) scale(0.92);
+  transition: opacity 0.25s var(--ease-expo), transform 0.25s var(--ease-expo), visibility 0.25s;
+  will-change: transform, opacity;
+}
+
+.poster-floating-preview.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.poster-floating-card {
+  width: 250px;
+  background: rgba(14, 9, 38, 0.95);
+  border: 1px solid rgba(0, 169, 199, 0.45);
+  border-radius: 14px;
+  padding: 0.75rem;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 35px rgba(0, 169, 199, 0.25);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.poster-floating-frame {
+  width: 100%;
+  aspect-ratio: 5 / 7;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #05030A;
+  position: relative;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.poster-floating-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.poster-floating-aspect-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(0, 0, 0, 0.78);
+  color: var(--cyan);
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  border: 1px solid rgba(0, 169, 199, 0.35);
+}
+
+.poster-floating-info {
+  margin-top: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.poster-floating-cat {
+  font-size: 0.7rem;
+  color: var(--cyan);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.poster-floating-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--white);
+  line-height: 1.2;
+}
+
+.poster-floating-hint {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+/* ==========================================================================
+   11b. LIGHTBOX GENERAL PARA IMÁGENES DE GALERÍA, LOGOS Y REDES
+   ========================================================================== */
+.gallery-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.gallery-lightbox.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.gallery-lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.gallery-lightbox-dialog {
+  position: relative;
+  z-index: 1;
+  max-width: 90vw;
+  max-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: scale(0.92);
+  transition: transform 0.35s ease;
+}
+
+.gallery-lightbox.open .gallery-lightbox-dialog {
+  transform: scale(1);
+}
+
+.gallery-lightbox-dialog img,
+.gallery-lightbox-dialog video {
+  max-width: 90vw;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 16px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+  display: block;
+}
+
+.gallery-lightbox-close {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+
+.gallery-lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: scale(1.1);
+}
+
+/* ==========================================================================
+   12. MODAL LIGHTBOX FULL SCREEN PARA PÓSTERS 50 X 70 CM
+   ========================================================================== */
+.poster-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s var(--ease-expo), visibility 0.35s;
+  padding: 1.5rem;
+}
+
+.poster-lightbox.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.poster-lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 3, 10, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.poster-lightbox-dialog {
+  position: relative;
+  z-index: 2;
+  max-width: 940px;
+  width: 100%;
+  max-height: 90vh;
+  background: rgba(18, 11, 46, 0.97);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  box-shadow: 0 35px 80px rgba(0, 0, 0, 0.85), 0 0 50px rgba(91, 31, 232, 0.25);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transform: scale(0.94);
+  transition: transform 0.35s var(--ease-expo);
+}
+
+.poster-lightbox.open .poster-lightbox-dialog {
+  transform: scale(1);
+}
+
+.poster-lightbox-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.poster-lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: rotate(90deg);
+}
+
+.poster-lightbox-body {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 2.75rem;
+  padding: 2.75rem;
+  overflow-y: auto;
+  max-height: 88vh;
+}
+
+.poster-lightbox-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.poster-lightbox-frame {
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 5 / 7;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #05030A;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.poster-lightbox-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.poster-lightbox-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.poster-lightbox-badge {
+  display: inline-block;
+  width: fit-content;
+  background: rgba(0, 169, 199, 0.15);
+  color: var(--cyan);
+  border: 1px solid rgba(0, 169, 199, 0.35);
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.poster-lightbox-title {
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--white);
+  line-height: 1.15;
+}
+
+.poster-lightbox-subtitle {
+  font-size: 1.05rem;
+  color: var(--cyan);
+  font-weight: 600;
+}
+
+.poster-lightbox-desc {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.poster-lightbox-specs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 1rem;
+  margin-top: 0.5rem;
+}
+
+.spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.spec-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.spec-val {
+  font-size: 0.86rem;
+  color: var(--white);
+  font-weight: 700;
+}
+
+/* Responsividad para posters */
+@media (max-width: 868px) {
+  .posters-carousel-container {
+    gap: 0.65rem;
+  }
+
+  .posters-carousel-track {
+    gap: 1.25rem;
+  }
+
+  .poster-card {
+    flex: 0 0 240px;
+    min-width: 210px;
+    padding: 1rem;
+  }
+
+  .poster-floating-preview {
+    display: none !important; /* En móviles y tablets se usa tap para lightbox */
+  }
+
+  .poster-lightbox-body {
+    grid-template-columns: 1fr;
+    padding: 2.25rem 1.5rem;
+    gap: 1.75rem;
+  }
+
+  .poster-lightbox-frame {
+    max-width: 250px;
+  }
+
+  .poster-lightbox-details {
+    text-align: center;
+    align-items: center;
+  }
+
+  .poster-lightbox-specs {
+    grid-template-columns: 1fr;
+    text-align: left;
+    width: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .poster-card {
+    flex: 0 0 220px;
+    min-width: 195px;
+  }
+
+  .posters-carousel-status {
+    flex-direction: column;
+    gap: 0.6rem;
+    align-items: center;
+  }
+}
+
+
+
+/* ==========================================================================
+   GALERÍA DE REDES SOCIALES (CREDIT2MAX Y CAMPAÑAS)
+   ========================================================================== */
+.social-project-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.social-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.social-gallery-grid.cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.social-gallery-card {
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: #14121f;
+  aspect-ratio: 4 / 5;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+}
+
+.social-gallery-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 1024px) {
+  .social-gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .social-gallery-grid,
+  .social-gallery-grid.cols-3 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.9rem;
+  }
+}
+
+
+/* ==========================================================================
+   SECCIÓN FOTOGRAFÍA (GALERÍA EDITORIAL)
+   ========================================================================== */
+.photography-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.photo-gallery-card {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.32s ease,
+              box-shadow 0.38s ease;
+}
+
+.photo-gallery-card.has-photo {
+  cursor: pointer;
+}
+
+.photo-gallery-card.has-photo:hover {
+  transform: translate3d(0, -6px, 0) scale(1.02);
+  border-color: rgba(0, 169, 199, 0.45);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+}
+
+.photo-gallery-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photo-gallery-card.has-photo:hover img {
+  transform: scale(1.05);
+}
+
+.photo-card-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 1.5rem 1.25rem 1.25rem;
+  background: linear-gradient(to top, rgba(8, 5, 22, 0.92) 0%, rgba(8, 5, 22, 0.45) 60%, transparent 100%);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photo-gallery-card.has-photo:hover .photo-card-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.photo-card-cat {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cyan);
+  margin-bottom: 0.25rem;
+}
+
+.photo-card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.photo-empty-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+@media (max-width: 960px) {
+  .photography-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .photography-grid {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+}
+
+
+/* ==========================================================================
+   VARIANTES DE SELLO EN MOSAICO DE LOGOS (DEL PANA)
+   ========================================================================== */
+.mosaic-grid-seals {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.seal-card {
+  height: 260px;
+  background-color: #16151c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.seal-card img {
+  max-width: 82%;
+  max-height: 82%;
+  object-fit: contain;
+}
+
+@media (max-width: 640px) {
+  .mosaic-grid-seals {
+    grid-template-columns: 1fr;
+  }
+  .seal-card {
+    height: 210px;
+  }
+}

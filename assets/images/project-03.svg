@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="100%" height="100%" fill="none">
+  <rect width="600" height="420" rx="28" fill="#EAEAEA"/>
+  <g opacity="0.9">
+    <!-- Pantalla digital / Social UI Mockup -->
+    <rect x="90" y="65" width="220" height="290" rx="24" fill="#0E0824" stroke="#251A4C" stroke-width="2" filter="drop-shadow(0 20px 40px rgba(0,0,0,0.15))"/>
+    <!-- Cabecera de app / post -->
+    <circle cx="125" cy="100" r="14" fill="#5B1FE8"/>
+    <rect x="150" y="93" width="70" height="6" rx="3" fill="#FFFFFF"/>
+    <rect x="150" y="104" width="45" height="4" rx="2" fill="#6B6682"/>
+    <!-- Canvas central de contenido -->
+    <rect x="110" y="130" width="180" height="150" rx="14" fill="#1A123D"/>
+    <circle cx="200" cy="195" r="35" fill="#00A9C7" opacity="0.8"/>
+    <polygon points="175,170 235,170 205,230" fill="#5B1FE8" opacity="0.9"/>
+    <!-- Barra inferior -->
+    <rect x="110" y="300" width="180" height="25" rx="6" fill="#140E30"/>
+
+    <!-- Tarjeta lateral con estadísticas / métricas -->
+    <rect x="330" y="90" width="180" height="120" rx="16" fill="#FFFFFF" filter="drop-shadow(0 15px 30px rgba(0,0,0,0.06))"/>
+    <text x="355" y="130" fill="#111111" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="24">+180%</text>
+    <text x="355" y="150" fill="#777777" font-family="'Plus Jakarta Sans', sans-serif" font-size="12">ENGAGEMENT DIGITAL</text>
+    <line x1="355" y1="175" x2="480" y2="175" stroke="#00A9C7" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Paleta de color digital -->
+    <rect x="330" y="230" width="180" height="120" rx="16" fill="#FFFFFF" filter="drop-shadow(0 15px 30px rgba(0,0,0,0.06))"/>
+    <rect x="355" y="255" width="40" height="40" rx="10" fill="#5B1FE8"/>
+    <rect x="402" y="255" width="40" height="40" rx="10" fill="#00A9C7"/>
+    <rect x="449" y="255" width="40" height="40" rx="10" fill="#142D7A"/>
+    <rect x="355" y="315" width="134" height="6" rx="3" fill="#E5E5E5"/>
+  </g>
+</svg>

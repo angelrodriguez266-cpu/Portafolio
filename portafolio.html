@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portafolio completo de Angel Antonio Rodríguez Urbina — Diseños de Logos, Identidad Visual, Redes Sociales, Edición de Video, Animaciones y Maquetación Web.">
+  <meta name="keywords" content="Portafolio, Logos, Redes Sociales, Edición de Video, Animaciones, Maquetación Web, Angel Rodriguez Urbina">
+  <meta name="theme-color" content="#0B071F">
+  
+  <title>Portafolio | Angel Antonio Rodríguez Urbina</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,700&display=swap" rel="stylesheet">
+
+  <!-- Hojas de Estilos -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=5">
+  <link rel="stylesheet" href="/css/animations.css?v=4">
+  <link rel="stylesheet" href="/css/responsive.css?v=4">
+  <link rel="stylesheet" href="/css/portfolio.css?v=3">
+</head>
+<body>
+
+  <!-- ======================================================================
+       ILUMINACIÓN AMBIENTAL
+       ====================================================================== -->
+  <div class="ambient-glow ambient-hero-purple" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-mid-purple" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-bottom-glow" aria-hidden="true"></div>
+
+  <!-- ======================================================================
+       NAVBAR (Mismo lenguaje visual, con retorno fluido al Home)
+       ====================================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-brand" aria-label="Volver a la Hoja de Vida - Angel Rodríguez">
+        <span>Angel Rodríguez</span>
+        <span class="brand-dot" aria-hidden="true"></span>
+      </a>
+
+      <!-- Botón Menú Móvil -->
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú de navegación" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Menú Desktop / Móvil -->
+      <nav>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="index.html#home" class="nav-link">Home</a></li>
+          <li><a href="index.html#acerca" class="nav-link">Acerca de mí</a></li>
+          <li><a href="portafolio.html" class="nav-link active">Proyectos</a></li>
+          <li><a href="index.html#experiencia" class="nav-link">Experiencia</a></li>
+          <li><a href="index.html#contacto" class="nav-link">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="portfolio-main">
+
+    <!-- ======================================================================
+         1. HERO DE PORTAFOLIO (Tipografía elegante en cursiva y wireframe)
+         ====================================================================== -->
+    <section class="section portfolio-hero" id="portfolio-hero">
+      <div class="container">
+        <!-- Título enorme en cursiva ligera según la referencia visual -->
+        <h1 class="portfolio-hero-title" data-aos="fade-down" data-aos-duration="1000">Portafolio</h1>
+
+        <!-- Placeholder rectangular vertical para fotografía detrás/debajo (centrado) -->
+        <div class="portfolio-hero-wireframe parallax-media" id="hero-wireframe" data-aos="zoom-in-up" data-aos-delay="200" data-aos-duration="1100" title="Espacio para fotografía de perfil">
+          <span class="wireframe-label">Foto</span>
+          <img src="" alt="Fotografía de Angel Antonio Rodríguez Urbina" class="hero-user-photo" id="hero-user-photo" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. SECCIÓN LOGOS (Fondo Claro con contraste editorial)
+         ====================================================================== -->
+    <section class="light-theme-section" id="logos">
+      <div class="container">
+        <h2 class="section-label" data-aos="fade-up" data-aos-duration="850">Logos</h2>
+
+        <!-- Bloques de Logos con composición alternada (renderizados por JS) -->
+        <div class="logos-container" id="logos-container">
+          <!-- Inyectado dinámicamente desde portfolio-data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. SECCIÓN REDES (Continuación fondo claro con ritmo alternado)
+         ====================================================================== -->
+    <section class="light-theme-section" id="redes" style="padding-top: 2rem;">
+      <div class="container">
+        <h2 class="section-label" data-aos="fade-up" data-aos-duration="850">Redes</h2>
+
+        <!-- Bloques alternados de Redes Sociales -->
+        <div class="social-container" id="social-container">
+          <!-- Inyectado dinámicamente desde portfolio-data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. SECCIÓN POSTERS (Formato Estándar 50 × 70 cm / Proporción 5:7)
+         ====================================================================== -->
+    <section class="section portfolio-dark-section posters-section" id="posters">
+      <div class="container">
+        <div class="section-editorial-header" data-aos="fade-up" data-aos-duration="900">
+          <div class="badge-pill-cyan">Formato 50 × 70 cm · Proporción 5:7</div>
+          <h2 class="section-label" style="margin-bottom: 0.8rem;">Posters</h2>
+          <p class="section-intro-desc">
+            Colección de pósteres que fusiona música, anime y cultura urbana mediante una estética underground. A través de collages, texturas desgastadas, colores intensos y tipografías experimentales, cada pieza expresa la identidad y actitud de sus protagonistas con un estilo visual único.
+          </p>
+        </div>
+
+        <!-- Carrusel de Posters interactivo y automático -->
+        <div class="carousel-container posters-carousel-container" data-aos="zoom-in-up" data-aos-delay="120" data-aos-duration="950">
+          <!-- Botón anterior -->
+          <button class="carousel-btn" id="posters-prev-btn" aria-label="Ver póster anterior">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <!-- Pista deslizante con scroll suave y arrastre -->
+          <div class="carousel-track-wrapper posters-track-wrapper" id="posters-track-wrapper">
+            <div class="posters-carousel-track" id="posters-track">
+              <!-- Inyectado dinámicamente desde portfolio-data.js (12 pósters) -->
+            </div>
+          </div>
+
+          <!-- Botón siguiente -->
+          <button class="carousel-btn" id="posters-next-btn" aria-label="Ver póster siguiente">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. SECCIÓN EDICIÓN DE VIDEO (Transición a fondo oscuro + carrusel)
+         ====================================================================== -->
+    <section class="section portfolio-dark-section" id="video">
+      <div class="container">
+        <h2 class="section-label" data-aos="fade-up" data-aos-duration="850">Edición de video</h2>
+
+        <div class="carousel-container" data-aos="fade-up" data-aos-delay="120" data-aos-duration="950">
+          <!-- Botón izquierda -->
+          <button class="carousel-btn" id="video-prev-btn" aria-label="Ver proyectos audiovisuales anteriores">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <!-- Pista de tarjetas verticales de video -->
+          <div class="carousel-track-wrapper" id="video-track-wrapper">
+            <div class="media-carousel-track" id="video-track">
+              <!-- Inyectado dinámicamente desde portfolio-data.js -->
+            </div>
+          </div>
+
+          <!-- Botón derecha -->
+          <button class="carousel-btn" id="video-next-btn" aria-label="Ver siguientes proyectos audiovisuales">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. SECCIÓN ANIMACIONES (Fondo oscuro + carrusel independiente)
+         ====================================================================== -->
+    <section class="section portfolio-dark-section" id="animaciones">
+      <div class="container">
+        <h2 class="section-label" data-aos="fade-up" data-aos-duration="850">Animaciones</h2>
+
+        <div class="carousel-container" data-aos="fade-up" data-aos-delay="120" data-aos-duration="950">
+          <!-- Botón izquierda -->
+          <button class="carousel-btn" id="anim-prev-btn" aria-label="Ver animaciones anteriores">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <!-- Pista de tarjetas verticales de animación -->
+          <div class="carousel-track-wrapper" id="anim-track-wrapper">
+            <div class="media-carousel-track" id="anim-track">
+              <!-- Inyectado dinámicamente desde portfolio-data.js -->
+            </div>
+          </div>
+
+          <!-- Botón derecha -->
+          <button class="carousel-btn" id="anim-next-btn" aria-label="Ver siguientes animaciones">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. SECCIÓN MAQUETACIÓN WEB (Bloques alternados con botones)
+         ====================================================================== -->
+    <section class="section portfolio-dark-section" id="web">
+      <div class="container">
+        <h2 class="section-label" data-aos="fade-up" data-aos-duration="850">Maquetación Web</h2>
+
+        <!-- Proyectos de maquetación web con preview y botones funcionales -->
+        <div class="web-projects-container" id="web-projects-container">
+          <!-- Inyectado dinámicamente desde portfolio-data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6.5. SECCIÓN FOTOGRAFÍA (Fotografías tomadas por Angel Rodríguez)
+         ====================================================================== -->
+    <section class="section portfolio-dark-section photography-section" id="fotografia">
+      <div class="container">
+        <div class="section-editorial-header" data-aos="fade-up" data-aos-duration="900">
+          <div class="badge-pill-cyan">Archivo Visual · Captura Original</div>
+          <h2 class="section-label" style="margin-bottom: 0.8rem;">Fotografía</h2>
+          <p class="section-intro-desc">
+            Selección de fotografías originales capturadas por mí, explorando luz, composición, narrativa urbana y retratos con una mirada estética personal.
+          </p>
+        </div>
+
+        <div class="photography-grid" id="photography-grid">
+          <!-- Inyectado dinámicamente desde portfolio-data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. LLAMADO A LA ACCIÓN FINAL & RETORNO A LA HOJA DE VIDA
+         ====================================================================== -->
+    <section class="section portfolio-bottom-cta" id="cta-retorno">
+      <div class="container">
+        <div class="portfolio-cta-box">
+          <h2 class="portfolio-cta-title" data-aos="zoom-in-up" data-aos-duration="950">
+            ¿Tienes una idea?<br>
+            Hagámosla realidad
+          </h2>
+
+          <div class="cta-buttons" data-aos="fade-up" data-aos-delay="200" data-aos-duration="900">
+            <a href="index.html#contacto" class="btn-cta">
+              Trabajemos juntos
+            </a>
+            <a href="index.html" class="btn-white">
+              Volver a la hoja de vida
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================
+       FOOTER
+       ====================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-text">© Copyright 2026 Angel Antonio Rodríguez Urbina. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       PREVIEW FLOTANTE AL PASAR EL CURSOR (HOVER PREVIEW)
+       ====================================================================== -->
+  <div class="poster-floating-preview" id="poster-floating-preview" aria-hidden="true">
+    <div class="poster-floating-card">
+      <div class="poster-floating-frame">
+        <img src="" alt="Preview póster" id="poster-floating-img" />
+        <span class="poster-floating-aspect-badge">50 × 70 cm</span>
+      </div>
+      <div class="poster-floating-info">
+        <span class="poster-floating-cat" id="poster-floating-cat">Categoría</span>
+        <h4 class="poster-floating-title" id="poster-floating-title">Título</h4>
+        <p class="poster-floating-hint">Haz clic para vista completa</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL LIGHTBOX GENERAL PARA IMÁGENES DE GALERÍA, LOGOS Y REDES
+       ====================================================================== -->
+  <div class="gallery-lightbox" id="gallery-lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="gallery-lightbox-backdrop" id="gallery-lightbox-backdrop"></div>
+    <div class="gallery-lightbox-dialog">
+      <button class="gallery-lightbox-close" id="gallery-lightbox-close" aria-label="Cerrar vista">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+      <img src="" alt="Vista ampliada" id="gallery-lightbox-img" style="display: none;" />
+      <video src="" controls autoplay playsinline id="gallery-lightbox-video" style="display: none;"></video>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL LIGHTBOX FULL SCREEN PARA PÓSTERS 50 X 70 CM
+       ====================================================================== -->
+  <div class="poster-lightbox" id="poster-lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="poster-lightbox-backdrop" id="poster-lightbox-backdrop"></div>
+    <div class="poster-lightbox-dialog">
+      <button class="poster-lightbox-close" id="poster-lightbox-close" aria-label="Cerrar vista de póster">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+
+      <div class="poster-lightbox-body">
+        <!-- Contenedor con relación de aspecto estricta 50:70 -->
+        <div class="poster-lightbox-visual">
+          <div class="poster-lightbox-frame">
+            <img src="" alt="Póster en formato 50x70 cm" id="poster-lightbox-img" />
+          </div>
+        </div>
+
+        <div class="poster-lightbox-details">
+          <span class="poster-lightbox-badge">Formato Real 50 × 70 cm</span>
+          <h3 class="poster-lightbox-title" id="poster-lightbox-title">Título</h3>
+          <p class="poster-lightbox-subtitle" id="poster-lightbox-subtitle">Subtítulo</p>
+          <p class="poster-lightbox-desc" id="poster-lightbox-desc">Descripción</p>
+          
+          <div class="poster-lightbox-specs">
+            <div class="spec-item">
+              <span class="spec-label">Dimensiones</span>
+              <strong class="spec-val">50 × 70 cm (B2)</strong>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Proporción</span>
+              <strong class="spec-val">5 : 7 (Vertical)</strong>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Resolución</span>
+              <strong class="spec-val">300 DPI · Vector / CMYK</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AOS (Animate On Scroll) + GSAP (Micro-interacciones & Parallax) -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+  <!-- Scripts -->
+  <script src="/js/vendor/supabase.js"></script>
+  <script>
+    if (typeof window.supabase === "undefined") {
+      document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"><\/script>');
+    }
+  </script>
+  <script src="/js/env-config.js"></script>
+  <script src="/js/supabase-client.js?v=1"></script>
+  <script src="/js/portfolio-data.js?v=4"></script>
+  <script src="/js/motion.js?v=4"></script>
+  <script src="/js/portfolio.js?v=5"></script>
+</body>
+</html>

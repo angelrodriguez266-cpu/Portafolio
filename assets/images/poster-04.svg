@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 700" width="100%" height="100%">
+  <defs>
+    <linearGradient id="p4-neon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00F0FF"/>
+      <stop offset="100%" stop-color="#7928CA"/>
+    </linearGradient>
+    <radialGradient id="p4-radial" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7928CA" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#05030A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Fondo base -->
+  <rect width="500" height="700" fill="#05030A"/>
+  <circle cx="250" cy="350" r="220" fill="url(#p4-radial)"/>
+
+  <!-- Líneas isométricas / técnicas -->
+  <g stroke="rgba(0,240,255,0.15)" stroke-width="1" fill="none">
+    <line x1="50" y1="200" x2="450" y2="200"/>
+    <line x1="50" y1="260" x2="450" y2="260"/>
+    <line x1="50" y1="320" x2="450" y2="320"/>
+    <line x1="50" y1="380" x2="450" y2="380"/>
+    <line x1="50" y1="440" x2="450" y2="440"/>
+    
+    <line x1="120" y1="150" x2="120" y2="500"/>
+    <line x1="200" y1="150" x2="200" y2="500"/>
+    <line x1="280" y1="150" x2="280" y2="500"/>
+    <line x1="360" y1="150" x2="360" y2="500"/>
+  </g>
+
+  <!-- Marco de póster -->
+  <rect x="20" y="20" width="460" height="660" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+  <path d="M 12 20 L 20 20 M 20 12 L 20 20 M 480 20 L 488 20 M 480 12 L 480 20 M 12 680 L 20 680 M 20 680 L 20 688 M 480 680 L 488 680 M 480 680 L 480 688" stroke="#00F0FF" stroke-width="1.5" opacity="0.8"/>
+
+  <!-- Tipografía monumental superior -->
+  <g font-family="'Plus Jakarta Sans', sans-serif">
+    <text x="36" y="58" fill="#8E8AA0" font-weight="700" font-size="11" letter-spacing="3">FESTIVAL INTERNACIONAL</text>
+    <text x="464" y="58" text-anchor="end" fill="#00F0FF" font-weight="800" font-size="11" letter-spacing="2">50 × 70 CM</text>
+    <line x1="36" y1="72" x2="464" y2="72" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+
+    <text x="36" y="145" fill="#FFFFFF" font-weight="900" font-size="58" letter-spacing="-2">FUTURE</text>
+    <text x="36" y="200" fill="url(#p4-neon)" font-weight="900" font-size="58" letter-spacing="-2">VISION</text>
+    <text x="36" y="255" fill="none" stroke="#00F0FF" stroke-width="1.5" font-weight="900" font-size="58" letter-spacing="-2">2026</text>
+
+    <!-- Diamante / prisma central -->
+    <polygon points="250,260 380,340 250,420 120,340" fill="none" stroke="#00F0FF" stroke-width="2"/>
+    <polygon points="250,290 340,340 250,390 160,340" fill="none" stroke="#7928CA" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <circle cx="250" cy="340" r="16" fill="#00F0FF" opacity="0.9"/>
+
+    <!-- Información lateral y cronograma -->
+    <text x="36" y="495" fill="#FFFFFF" font-weight="800" font-size="18" letter-spacing="-0.5">DISEÑO Y CULTURA DIGITAL</text>
+    <text x="36" y="520" fill="#8E8AA0" font-size="12">CONFERENCIAS · WORKSHOPS · EXHIBICIÓN VISUAL</text>
+
+    <text x="36" y="560" fill="#C8C5DB" font-size="11" line-height="1.6">
+      <tspan x="36" dy="0">Encuentro de directores creativos, tipógrafos</tspan>
+      <tspan x="36" dy="16">y diseñadores multimedia. Cartel conmemorativo</tspan>
+      <tspan x="36" dy="16">impreso en serigrafía a cuatro tintas especiales.</tspan>
+    </text>
+
+    <!-- Ficha técnica inferior -->
+    <line x1="36" y1="625" x2="464" y2="625" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+    
+    <text x="36" y="652" fill="#00F0FF" font-size="10" font-weight="800" letter-spacing="1.5">FORMATO OFICIAL</text>
+    <text x="36" y="668" fill="#FFFFFF" font-size="12" font-weight="700">50 × 70 cm · Impresión serigráfica</text>
+
+    <text x="464" y="652" text-anchor="end" fill="#8E8AA0" font-size="10" letter-spacing="1">DISEÑO GRÁFICO</text>
+    <text x="464" y="668" text-anchor="end" fill="#FFFFFF" font-size="12" font-weight="800">ANGEL RODRÍGUEZ</text>
+  </g>
+</svg>

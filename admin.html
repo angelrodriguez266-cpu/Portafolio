@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0B071F">
+  <title>Panel CMS | Angel Rodríguez</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/style.css?v=5">
+  <link rel="stylesheet" href="/css/admin.css?v=1">
+</head>
+<body class="admin-body admin-auth-checking">
+
+  <!-- Pantalla de verificación previa al render del CMS (Guardia de ruta) -->
+  <div class="admin-auth-loader" id="admin-auth-loader" role="status" aria-live="polite">
+    <div class="admin-spinner" aria-hidden="true"></div>
+    <p>Verificando sesión de administrador...</p>
+  </div>
+
+  <!-- Contenedor principal del CMS (oculto hasta validar JWT en Supabase Auth) -->
+  <div class="admin-shell" id="admin-shell">
+
+    <!-- Barra superior móvil -->
+    <header class="admin-mobile-bar">
+      <button type="button" class="admin-burger-btn" id="admin-sidebar-toggle" aria-label="Abrir menú lateral">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <div class="admin-mobile-brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Angel Rodríguez · CMS</span>
+      </div>
+      <a href="/" target="_blank" rel="noopener noreferrer" class="admin-mini-preview-link" title="Ver sitio público">
+        Ver web ↗
+      </a>
+    </header>
+
+    <div class="admin-sidebar-backdrop" id="admin-sidebar-backdrop"></div>
+
+    <!-- Barra Lateral (Sidebar) con pestañas para absolutamente todas las secciones -->
+    <aside class="admin-sidebar" id="admin-sidebar" aria-label="Secciones del gestor de contenido">
+      <div class="admin-sidebar-header">
+        <div class="admin-brand-row">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <div>
+            <strong class="admin-brand-title">Angel Rodríguez</strong>
+            <span class="admin-brand-sub">Panel CMS · Supabase</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="admin-nav" id="admin-nav">
+        <div class="admin-nav-group">
+          <span class="admin-nav-label">General &amp; Hoja de Vida</span>
+          <button type="button" class="admin-nav-btn active" data-tab="overview">
+            <span>Resumen general</span>
+          </button>
+          <button type="button" class="admin-nav-btn" data-tab="settings_profile">
+            <span>Perfil, Intro &amp; CV (PDF)</span>
+          </button>
+          <button type="button" class="admin-nav-btn" data-tab="settings_contact">
+            <span>Contacto &amp; Redes</span>
+          </button>
+          <button type="button" class="admin-nav-btn" data-tab="featured_projects">
+            <span>Proyectos (Home)</span>
+            <span class="admin-count-pill" data-count-for="featured_projects">0</span>
+          </button>
+          <button type="button" class="admin-nav-btn" data-tab="experiences">
+            <span>Experiencia Laboral</span>
+            <span class="admin-count-pill" data-count-for="experiences">0</span>
+          </button>
+          <button type="button" class="admin-nav-btn" data-tab="education">
+            <span>Estudios / Educación</span>
+            <span class="admin-count-pill" data-count-for="education">0</span>
+          </button>
+          <button type="button" class="admin-nav-btn" data-tab="skills">
+            <span>Habilidades</span>
+            <span class="admin-count-pill" data-count-for="skills">0</span>
+          </button>
+        </div>
+
+        <div class="admin-nav-group">
+          <span class="admin-nav-label">Portafolio Completo</span>
+          <button type="button" class="admin-nav-btn" data-tab="portfolio_logos">
+            <span>Logos &amp; Identidad</span>
+            <span class="admin-count-pill" data-count-for="portfolio_logos">0</span>
+          </button>
+          <button type="button" class="admin-nav-btn" data-tab="portfolio_social">
+            <span>Redes Sociales</span>
+            <span class="admin-count-pill" data-count-for="portfolio_social">0</span>
+          </button>
+          <button type="button" class="admin-nav-btn" data-tab="portfolio_posters">
+            <span>Posters 50×70 cm</span>
+            <span class="admin-count-pill" data-count-for="portfolio_posters">0</span>
+          </button>
+          <button type="button" class="admin-nav-btn" data-tab="portfolio_videos">
+            <span>Edición de Video</span>
+            <span class="admin-count-pill" data-count-for="portfolio_videos">0</span>
+          </button>
+          <button type="button" class="admin-nav-btn" data-tab="portfolio_animations">
+            <span>Animaciones</span>
+            <span class="admin-count-pill" data-count-for="portfolio_animations">0</span>
+          </button>
+          <button type="button" class="admin-nav-btn" data-tab="portfolio_web">
+            <span>Maquetación Web</span>
+            <span class="admin-count-pill" data-count-for="portfolio_web">0</span>
+          </button>
+          <button type="button" class="admin-nav-btn" data-tab="portfolio_photography">
+            <span>Fotografía</span>
+            <span class="admin-count-pill" data-count-for="portfolio_photography">0</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="admin-sidebar-footer">
+        <div class="admin-external-links">
+          <a href="/" target="_blank" rel="noopener noreferrer" class="admin-ext-link">Hoja de Vida ↗</a>
+          <a href="/portafolio" target="_blank" rel="noopener noreferrer" class="admin-ext-link">Portafolio ↗</a>
+        </div>
+        <div class="admin-user-box">
+          <div class="admin-user-meta">
+            <span class="admin-user-role">Administrador activo</span>
+            <strong class="admin-user-email" id="admin-user-email">admin@...</strong>
+          </div>
+          <button type="button" class="admin-logout-btn" id="admin-logout-btn" title="Cerrar sesión de forma segura">
+            Cerrar sesión
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Área Principal de Trabajo -->
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div>
+          <h1 class="admin-section-title" id="admin-view-title">Resumen general</h1>
+          <p class="admin-section-desc" id="admin-view-subtitle">Estado en tiempo real de todas las secciones de tu hoja de vida y portafolio.</p>
+        </div>
+        <div class="admin-topbar-actions" id="admin-topbar-actions">
+          <!-- Botón "+ Nuevo registro" o acciones contextuales inyectadas por JS -->
+        </div>
+      </header>
+
+      <section class="admin-content-area" id="admin-content-area">
+        <!-- Contenido dinámico de la pestaña activa -->
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal / Drawer de Creación y Edición de Registros -->
+  <div class="admin-modal-overlay" id="admin-editor-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="admin-modal-card">
+      <header class="admin-modal-header">
+        <h2 class="admin-modal-title" id="admin-modal-title">Nuevo registro</h2>
+        <button type="button" class="admin-modal-close" id="admin-modal-close" aria-label="Cerrar formulario">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </header>
+      <form id="admin-editor-form" class="admin-modal-form">
+        <div class="admin-modal-body" id="admin-modal-body">
+          <!-- Campos generados dinámicamente -->
+        </div>
+        <footer class="admin-modal-footer">
+          <button type="button" class="admin-btn admin-btn-ghost" id="admin-modal-cancel">Cancelar</button>
+          <button type="submit" class="admin-btn admin-btn-primary" id="admin-modal-save">Guardar cambios</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal de Confirmación de Eliminación -->
+  <div class="admin-modal-overlay" id="admin-confirm-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="admin-modal-card admin-confirm-card">
+      <header class="admin-modal-header">
+        <h2 class="admin-modal-title">Confirmar eliminación</h2>
+      </header>
+      <div class="admin-modal-body">
+        <p id="admin-confirm-text" class="admin-confirm-message">
+          ¿Estás seguro de que deseas eliminar este elemento? Si tiene archivos subidos en Supabase Storage, también se eliminarán.
+        </p>
+      </div>
+      <footer class="admin-modal-footer">
+        <button type="button" class="admin-btn admin-btn-ghost" id="admin-confirm-cancel">Cancelar</button>
+        <button type="button" class="admin-btn admin-btn-danger" id="admin-confirm-accept">Sí, eliminar</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Contenedor de Toasts (Éxito / Error / Info) -->
+  <div class="admin-toast-stack" id="admin-toast-stack" aria-live="polite"></div>
+
+  <script src="/js/vendor/supabase.js"></script>
+  <script>
+    if (typeof window.supabase === "undefined") {
+      document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"><\/script>');
+    }
+  </script>
+  <script src="/js/env-config.js"></script>
+  <script src="/js/supabase-client.js?v=1"></script>
+  <script src="/js/auth-guard.js?v=1"></script>
+  <script src="/js/admin.js?v=1"></script>
+</body>
+</html>

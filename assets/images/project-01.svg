@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="100%" height="100%" fill="none">
+  <rect width="600" height="420" rx="28" fill="#EAEAEA"/>
+  <!-- Suaves sombras de composición de diseño gráfico / Branding -->
+  <g opacity="0.85">
+    <!-- Tarjeta de marca con sombra -->
+    <rect x="80" y="70" width="280" height="180" rx="16" fill="#FFFFFF" filter="drop-shadow(0 15px 30px rgba(0,0,0,0.06))"/>
+    <circle cx="130" cy="120" r="24" fill="#5B1FE8"/>
+    <rect x="170" y="112" width="120" height="8" rx="4" fill="#111111"/>
+    <rect x="170" y="128" width="80" height="6" rx="3" fill="#A0A0A0"/>
+    <line x1="110" y1="180" x2="330" y2="180" stroke="#EEEEEE" stroke-width="1"/>
+    <circle cx="130" cy="210" r="10" fill="#00A9C7"/>
+    <circle cx="160" cy="210" r="10" fill="#5B1FE8"/>
+    <circle cx="190" cy="210" r="10" fill="#142D7A"/>
+
+    <!-- Tarjeta secundaria superpuesta -->
+    <rect x="240" y="160" width="280" height="190" rx="16" fill="#120B2E" filter="drop-shadow(0 20px 40px rgba(91,31,232,0.18))"/>
+    <rect x="275" y="195" width="90" height="6" rx="3" fill="#5B1FE8"/>
+    <text x="275" y="240" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="28" letter-spacing="-0.5">BRANDING</text>
+    <text x="275" y="265" fill="#8E8AA0" font-family="'Plus Jakarta Sans', sans-serif" font-size="13">SISTEMA VISUAL · 2024</text>
+    <path d="M 275 305 L 485 305" stroke="#251C47" stroke-width="1.5"/>
+    <circle cx="485" cy="215" r="28" fill="#5B1FE8" opacity="0.25"/>
+  </g>
+</svg>
