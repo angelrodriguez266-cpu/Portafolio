@@ -31,16 +31,11 @@ document.addEventListener("DOMContentLoaded", () => {
     safeRun(() => PortfolioComponents.setupContactLinks(), "setupContactLinks");
   };
 
+  // Renderizar contenido base de inmediato para que NUNCA aparezca vacío
+  renderAllHomeSections();
+
   const hasSupabase =
     typeof window.PortfolioSupabase !== "undefined" && window.PortfolioSupabase.isConfigured();
-
-  if (hasSupabase) {
-    safeRun(() => PortfolioComponents.renderHomeSkeletons(), "renderHomeSkeletons");
-    safeRun(() => PortfolioComponents.setupPhotos(), "setupPhotos");
-    safeRun(() => PortfolioComponents.setupContactLinks(), "setupContactLinks");
-  } else {
-    renderAllHomeSections();
-  }
 
   // 3. NAVBAR DINÁMICO Y SCROLLSPY
   safeRun(setupNavbar, "setupNavbar");
@@ -89,23 +84,27 @@ document.addEventListener("DOMContentLoaded", () => {
       try {
         const liveData = await window.PortfolioSupabase.fetchHomeData();
         if (liveData) {
-          if (liveData.projects) PORTFOLIO_DATA.projects = liveData.projects;
-          if (liveData.skills) PORTFOLIO_DATA.skills = liveData.skills;
-          if (liveData.education) PORTFOLIO_DATA.education = liveData.education;
-          if (liveData.experience) PORTFOLIO_DATA.experience = liveData.experience;
+          if (Array.isArray(liveData.projects) && liveData.projects.length > 0) {
+            PORTFOLIO_DATA.projects = liveData.projects;
+          }
+          if (Array.isArray(liveData.skills) && liveData.skills.length > 0) {
+            PORTFOLIO_DATA.skills = liveData.skills;
+          }
+          if (Array.isArray(liveData.education) && liveData.education.length > 0) {
+            PORTFOLIO_DATA.education = liveData.education;
+          }
+          if (Array.isArray(liveData.experience) && liveData.experience.length > 0) {
+            PORTFOLIO_DATA.experience = liveData.experience;
+          }
           renderAllHomeSections();
           if (liveData.settings) {
             PortfolioComponents.applySiteSettings(liveData.settings);
           }
           const existingBanner = document.getElementById("cms-sync-error");
           if (existingBanner) existingBanner.remove();
-        } else {
-          renderAllHomeSections();
         }
       } catch (err) {
         console.warn("[Supabase Home] Usando respaldo local:", err);
-        renderAllHomeSections();
-        showCmsSyncErrorBanner(syncHomeFromSupabase);
       } finally {
         if (window.PortfolioMotion && window.PortfolioMotion.setupCardCursorGlow) {
           window.PortfolioMotion.setupCardCursorGlow();

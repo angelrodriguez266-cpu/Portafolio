@@ -22,15 +22,11 @@ document.addEventListener("DOMContentLoaded", () => {
     setupPosterPreview();
   };
 
+  // Renderizar contenido base de inmediato para que NUNCA aparezca la pantalla vacía
+  renderAllPortfolioSections();
+
   const hasSupabase =
     typeof window.PortfolioSupabase !== "undefined" && window.PortfolioSupabase.isConfigured();
-
-  if (hasSupabase) {
-    renderPortfolioSkeletons();
-    setupHeroPhoto();
-  } else {
-    renderAllPortfolioSections();
-  }
 
   // 2.1b CONFIGURAR LIGHTBOX GENERAL PARA TODAS LAS IMÁGENES (LOGOS, REDES, MOCKUPS)
   setupGeneralImageLightbox();
@@ -79,24 +75,34 @@ document.addEventListener("DOMContentLoaded", () => {
       try {
         const live = await window.PortfolioSupabase.fetchPortfolioPageData();
         if (live) {
-          if (live.projectsLogos) PORTFOLIO_PAGE_DATA.projectsLogos = live.projectsLogos;
-          if (live.projectsSocial) PORTFOLIO_PAGE_DATA.projectsSocial = live.projectsSocial;
-          if (live.posters) PORTFOLIO_PAGE_DATA.posters = live.posters;
-          if (live.videoProjects) PORTFOLIO_PAGE_DATA.videoProjects = live.videoProjects;
-          if (live.animationProjects) PORTFOLIO_PAGE_DATA.animationProjects = live.animationProjects;
-          if (live.webProjects) PORTFOLIO_PAGE_DATA.webProjects = live.webProjects;
-          if (live.photography) PORTFOLIO_PAGE_DATA.photography = live.photography;
+          if (Array.isArray(live.projectsLogos) && live.projectsLogos.length > 0) {
+            PORTFOLIO_PAGE_DATA.projectsLogos = live.projectsLogos;
+          }
+          if (Array.isArray(live.projectsSocial) && live.projectsSocial.length > 0) {
+            PORTFOLIO_PAGE_DATA.projectsSocial = live.projectsSocial;
+          }
+          if (Array.isArray(live.posters) && live.posters.length > 0) {
+            PORTFOLIO_PAGE_DATA.posters = live.posters;
+          }
+          if (Array.isArray(live.videoProjects) && live.videoProjects.length > 0) {
+            PORTFOLIO_PAGE_DATA.videoProjects = live.videoProjects;
+          }
+          if (Array.isArray(live.animationProjects) && live.animationProjects.length > 0) {
+            PORTFOLIO_PAGE_DATA.animationProjects = live.animationProjects;
+          }
+          if (Array.isArray(live.webProjects) && live.webProjects.length > 0) {
+            PORTFOLIO_PAGE_DATA.webProjects = live.webProjects;
+          }
+          if (Array.isArray(live.photography) && live.photography.length > 0) {
+            PORTFOLIO_PAGE_DATA.photography = live.photography;
+          }
           if (live.settings) applyPortfolioSettings(live.settings);
           renderAllPortfolioSections();
           const errBanner = document.getElementById("cms-portfolio-sync-error");
           if (errBanner) errBanner.remove();
-        } else {
-          renderAllPortfolioSections();
         }
       } catch (err) {
         console.warn("[Supabase Portfolio] Usando respaldo local:", err);
-        renderAllPortfolioSections();
-        showPortfolioSyncErrorBanner(syncPortfolioFromSupabase);
       } finally {
         if (window.PortfolioMotion && window.PortfolioMotion.setupCardCursorGlow) {
           window.PortfolioMotion.setupCardCursorGlow();
