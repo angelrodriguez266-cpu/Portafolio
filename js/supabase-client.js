@@ -250,7 +250,7 @@
         description: item.description || "",
         mainImage: item.main_image_url || "",
         link: item.external_link || "#",
-        mosaic: item.mosaic && typeof item.mosaic === "object" ? item.mosaic : null
+        mosaic: item.mosaic && typeof item.mosaic === "object" && Object.keys(item.mosaic).length > 0 ? item.mosaic : null
       })),
       projectsSocial: (socialRes.data || []).map((item) => ({
         id: item.id,

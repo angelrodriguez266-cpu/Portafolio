@@ -384,6 +384,7 @@
 
       const results = await Promise.all(queries);
       const settingsRes = results[0];
+      let firstQueryError = settingsRes.error || null;
       if (!settingsRes.error && settingsRes.data) {
         siteSettingsCache = settingsRes.data;
       } else if (!settingsRes.data) {
@@ -392,10 +393,18 @@
 
       tableKeys.forEach((key, idx) => {
         const res = results[idx + 1];
+        if (res.error && !firstQueryError) firstQueryError = res.error;
         collectionsCache[key] = (!res.error && Array.isArray(res.data)) ? res.data : [];
         const pill = document.querySelector(`[data-count-for="${key}"]`);
         if (pill) pill.textContent = String(collectionsCache[key].length);
       });
+
+      if (firstQueryError) {
+        showToast(
+          `Aviso de Supabase: ${firstQueryError.message || "verifica que ejecutaste supabase/schema.sql completo."}`,
+          "error"
+        );
+      }
     } catch (err) {
       showToast("Error al consultar Supabase. Verifica que ejecutaste supabase/schema.sql.", "error");
     }
@@ -1073,7 +1082,7 @@
     rows[targetIdx] = temp;
 
     try {
-      await Promise.all(
+      const responses = await Promise.all(
         rows.map((r, i) =>
           sbClient
             .from(schema.table)
@@ -1081,11 +1090,13 @@
             .eq("id", r.id)
         )
       );
+      const failed = responses.find((res) => res && res.error);
+      if (failed) throw failed.error;
       showToast("Orden de visualización actualizado.", "success");
       await reloadSingleCollection(sectionKey);
       renderCollectionList(sectionKey, document.getElementById("admin-content-area"));
     } catch (err) {
-      showToast("Error al actualizar el orden.", "error");
+      showToast(`Error al actualizar el orden: ${err.message || err}`, "error");
     }
   }
 
@@ -1201,9 +1212,11 @@
     if (state && state.file) {
       const uploadedUrl = await window.PortfolioSupabase.uploadFile(state.file, {
         bucket: state.bucket,
-        folder: state.folder,
-        replaceUrl: previousUrl || ""
+        folder: state.folder
       });
+      if (previousUrl && previousUrl !== uploadedUrl) {
+        pendingUrlsToDelete.push(previousUrl);
+      }
       return uploadedUrl;
     }
 
@@ -1516,6 +1529,9 @@
 
     closeBtn.addEventListener("click", closeEditor);
     cancelBtn.addEventListener("click", closeEditor);
+    editorModal.addEventListener("click", (e) => {
+      if (e.target === editorModal) closeEditor();
+    });
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1526,10 +1542,24 @@
     const confirmCancel = document.getElementById("admin-confirm-cancel");
     const confirmAccept = document.getElementById("admin-confirm-accept");
 
-    confirmCancel.addEventListener("click", () => {
+    const closeConfirm = () => {
       confirmModal.classList.remove("open");
       confirmModal.setAttribute("aria-hidden", "true");
       confirmDeleteCallback = null;
+    };
+
+    confirmCancel.addEventListener("click", closeConfirm);
+    confirmModal.addEventListener("click", (e) => {
+      if (e.target === confirmModal) closeConfirm();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      if (confirmModal.classList.contains("open")) {
+        closeConfirm();
+      } else if (editorModal.classList.contains("open")) {
+        closeEditor();
+      }
     });
 
     confirmAccept.addEventListener("click", async () => {

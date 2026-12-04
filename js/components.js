@@ -7,31 +7,46 @@
  */
 
 const PortfolioComponents = {
+  escapeHtml: function(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  },
+
   // 1. Renderizar tarjetas de proyectos
   renderProjects: function(containerId = "projects-grid") {
     const container = document.getElementById(containerId);
     if (!container || !PORTFOLIO_DATA.projects) return;
+    const esc = this.escapeHtml;
 
     container.innerHTML = PORTFOLIO_DATA.projects.map((project, index) => {
-      let previewContent = `<img src="${project.image}" alt="${project.title} - ${project.subtitle}" loading="lazy" decoding="async" />`;
+      const safeTitle = esc(project.title);
+      const safeSub = esc(project.subtitle);
+      const safeCat = esc(project.category);
+      const safeImg = esc(project.image);
+      const safeId = esc(project.id);
+      let previewContent = `<img src="${safeImg}" alt="${safeTitle}${safeSub ? " - " + safeSub : ""}" loading="lazy" decoding="async" />`;
 
       if (project.isLogoHero) {
         previewContent = `
           <div class="project-preview-logo-hero">
-            <img src="${project.image}" alt="${project.title} Logo" loading="lazy" decoding="async" />
+            <img src="${safeImg}" alt="${safeTitle} Logo" loading="lazy" decoding="async" />
           </div>
         `;
       }
 
       return `
-        <article class="project-card" data-aos="zoom-in-up" data-aos-delay="${index * 130}" data-aos-duration="900" data-project-id="${project.id}" role="button" tabindex="0" aria-label="Ver detalles de ${project.title}">
+        <article class="project-card" data-aos="zoom-in-up" data-aos-delay="${index * 130}" data-aos-duration="900" data-project-id="${safeId}" role="button" tabindex="0" aria-label="Ver detalles de ${safeTitle}">
           <div class="project-preview">
             ${previewContent}
           </div>
           <div class="project-info">
             <div class="project-meta">
-              <h3 class="project-title">${project.title}</h3>
-              <span class="project-category">${project.category}</span>
+              <h3 class="project-title">${safeTitle}</h3>
+              <span class="project-category">${safeCat}</span>
             </div>
             <div class="project-arrow" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
@@ -278,11 +293,12 @@ const PortfolioComponents = {
     // Redes adicionales opcionales (LinkedIn / Behance)
     const extraContainer = document.getElementById("contact-extra-socials");
     if (extraContainer) {
+      const esc = this.escapeHtml;
       let extraHtml = "";
       if (s.linkedin_url && s.linkedin_url.trim()) {
         const label = s.linkedin_handle && s.linkedin_handle.trim() ? s.linkedin_handle.trim() : "LinkedIn";
         extraHtml += `
-          <a href="${s.linkedin_url.trim()}" target="_blank" rel="noopener noreferrer" class="contact-item-row" title="Perfil de LinkedIn">
+          <a href="${esc(s.linkedin_url.trim())}" target="_blank" rel="noopener noreferrer" class="contact-item-row" title="Perfil de LinkedIn">
             <div class="contact-icon-circle" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
             </div>
@@ -293,7 +309,7 @@ const PortfolioComponents = {
       if (s.behance_url && s.behance_url.trim()) {
         const label = s.behance_handle && s.behance_handle.trim() ? s.behance_handle.trim() : "Behance";
         extraHtml += `
-          <a href="${s.behance_url.trim()}" target="_blank" rel="noopener noreferrer" class="contact-item-row" title="Portafolio en Behance">
+          <a href="${esc(s.behance_url.trim())}" target="_blank" rel="noopener noreferrer" class="contact-item-row" title="Portafolio en Behance">
             <div class="contact-icon-circle" aria-hidden="true">
               <span style="font-weight:800;font-size:0.9rem;">Bē</span>
             </div>
@@ -347,12 +363,13 @@ const PortfolioComponents = {
 
     if (!modal) return;
 
+    const esc = this.escapeHtml;
     if (project.collageImages && project.collageImages.length) {
       modalMedia.innerHTML = `
         <div class="modal-collage-gallery">
           ${project.collageImages.map((src, i) => `
             <div class="modal-collage-item ${i === 0 ? 'modal-collage-main' : ''}">
-              <img src="${src}" alt="${project.title} pieza ${i + 1}" />
+              <img src="${esc(src)}" alt="${esc(project.title)} pieza ${i + 1}" />
             </div>
           `).join('')}
         </div>
@@ -360,24 +377,24 @@ const PortfolioComponents = {
     } else if (project.isLogoHero) {
       modalMedia.innerHTML = `
         <div class="modal-logo-hero-preview">
-          <img src="${project.image}" alt="${project.title} Logo" />
+          <img src="${esc(project.image)}" alt="${esc(project.title)} Logo" />
         </div>
       `;
     } else {
-      modalMedia.innerHTML = `<img src="${project.image}" alt="${project.title}" />`;
+      modalMedia.innerHTML = `<img src="${esc(project.image)}" alt="${esc(project.title)}" />`;
     }
 
-    modalCategory.textContent = `${project.category} · ${project.year}`;
-    modalTitle.textContent = `${project.title}: ${project.subtitle}`;
-    modalDesc.innerHTML = project.description.replace(/\n/g, '<br>');
+    modalCategory.textContent = [project.category, project.year].filter(Boolean).join(" · ");
+    modalTitle.textContent = project.subtitle ? `${project.title}: ${project.subtitle}` : project.title;
+    modalDesc.innerHTML = esc(project.description || "").replace(/\n/g, '<br>');
 
-    const tagsHtml = (project.tags || []).map(tag => `<span class="modal-tag">${tag}</span>`).join("");
+    const tagsHtml = (project.tags || []).map(tag => `<span class="modal-tag">${esc(tag)}</span>`).join("");
     modalTags.innerHTML = tagsHtml;
 
     let actionsHtml = "";
     if (project.portfolioLink) {
       actionsHtml += `
-        <a href="${project.portfolioLink}" class="modal-link-btn modal-link-portfolio">
+        <a href="${esc(project.portfolioLink)}" class="modal-link-btn modal-link-portfolio">
           <span>Ver en Portafolio</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <path d="M5 12h14M12 5l7 7-7 7"/>
@@ -388,7 +405,7 @@ const PortfolioComponents = {
 
     if (project.externalLink) {
       actionsHtml += `
-        <a href="${project.externalLink}" target="_blank" rel="noopener noreferrer" class="modal-link-btn">
+        <a href="${esc(project.externalLink)}" target="_blank" rel="noopener noreferrer" class="modal-link-btn">
           <span>Visitar sitio web</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M10 14L21 3"/>
@@ -438,11 +455,12 @@ const PortfolioComponents = {
     if (modalRole) modalRole.textContent = item.role;
 
     if (modalDesc) {
+      const esc = this.escapeHtml;
       const paragraphs = (item.description || "")
         .split(/\n\s*\n/)
         .map(p => p.trim())
         .filter(Boolean);
-      modalDesc.innerHTML = paragraphs.map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`).join("");
+      modalDesc.innerHTML = paragraphs.map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join("");
     }
 
     modal.classList.add("open");

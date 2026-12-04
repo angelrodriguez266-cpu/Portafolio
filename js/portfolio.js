@@ -82,25 +82,26 @@ document.addEventListener("DOMContentLoaded", () => {
       try {
         const live = await window.PortfolioSupabase.fetchPortfolioPageData();
         if (live) {
-          if (Array.isArray(live.projectsLogos) && live.projectsLogos.length > 0) {
+          const dbInitialized = Boolean(live.settings);
+          if (Array.isArray(live.projectsLogos) && (dbInitialized || live.projectsLogos.length > 0)) {
             PORTFOLIO_PAGE_DATA.projectsLogos = live.projectsLogos;
           }
-          if (Array.isArray(live.projectsSocial) && live.projectsSocial.length > 0) {
+          if (Array.isArray(live.projectsSocial) && (dbInitialized || live.projectsSocial.length > 0)) {
             PORTFOLIO_PAGE_DATA.projectsSocial = live.projectsSocial;
           }
-          if (Array.isArray(live.posters) && live.posters.length > 0) {
+          if (Array.isArray(live.posters) && (dbInitialized || live.posters.length > 0)) {
             PORTFOLIO_PAGE_DATA.posters = live.posters;
           }
-          if (Array.isArray(live.videoProjects) && live.videoProjects.length > 0) {
+          if (Array.isArray(live.videoProjects) && (dbInitialized || live.videoProjects.length > 0)) {
             PORTFOLIO_PAGE_DATA.videoProjects = live.videoProjects;
           }
-          if (Array.isArray(live.animationProjects) && live.animationProjects.length > 0) {
+          if (Array.isArray(live.animationProjects) && (dbInitialized || live.animationProjects.length > 0)) {
             PORTFOLIO_PAGE_DATA.animationProjects = live.animationProjects;
           }
-          if (Array.isArray(live.webProjects) && live.webProjects.length > 0) {
+          if (Array.isArray(live.webProjects) && (dbInitialized || live.webProjects.length > 0)) {
             PORTFOLIO_PAGE_DATA.webProjects = live.webProjects;
           }
-          if (Array.isArray(live.photography) && live.photography.length > 0) {
+          if (Array.isArray(live.photography) && (dbInitialized || live.photography.length > 0)) {
             PORTFOLIO_PAGE_DATA.photography = live.photography;
           }
           if (live.settings) applyPortfolioSettings(live.settings);
@@ -184,6 +185,9 @@ function applyPortfolioSettings(s) {
     PORTFOLIO_PAGE_DATA.hero.photoPlaceholder.src = s.portfolio_hero_photo_url || "";
   }
 
+  const postersBadge = document.querySelector("#posters .badge-pill-cyan");
+  if (postersBadge && s.posters_badge) postersBadge.textContent = s.posters_badge;
+
   const postersIntro = document.querySelector("#posters .section-intro-desc");
   if (postersIntro && s.posters_intro) postersIntro.innerHTML = toHtmlLines(s.posters_intro);
 
@@ -192,6 +196,9 @@ function applyPortfolioSettings(s) {
     photoSection.style.display = s.photography_enabled ? "" : "none";
     photoSection.setAttribute("aria-hidden", s.photography_enabled ? "false" : "true");
   }
+
+  const photoBadge = document.querySelector("#fotografia .badge-pill-cyan");
+  if (photoBadge && s.photography_badge) photoBadge.textContent = s.photography_badge;
 
   const photoIntro = document.querySelector("#fotografia .section-intro-desc");
   if (photoIntro && s.photography_intro) photoIntro.innerHTML = toHtmlLines(s.photography_intro);
@@ -241,7 +248,7 @@ function setupPageTransitions() {
     const href = link.getAttribute("href");
     if (!href) return;
 
-    if (href.includes("index.html")) {
+    if (href === "/" || href.startsWith("/#") || href.includes("index.html")) {
       e.preventDefault();
       document.body.classList.add("page-leaving");
       setTimeout(() => {
@@ -355,7 +362,19 @@ function setupHeroPhoto() {
   if (photoSrc && photoSrc.trim() !== "") {
     heroImg.src = resolveAssetPath(photoSrc);
     heroWireframe.classList.add("has-photo");
+  } else {
+    heroImg.removeAttribute("src");
+    heroWireframe.classList.remove("has-photo");
   }
+}
+
+function escapePortfolioHtml(str) {
+  return String(str == null ? "" : str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
 /**
@@ -364,84 +383,96 @@ function setupHeroPhoto() {
 function renderLogosSection() {
   const container = document.getElementById("logos-container");
   if (!container || !PORTFOLIO_PAGE_DATA.projectsLogos) return;
+  const esc = escapePortfolioHtml;
 
   container.innerHTML = PORTFOLIO_PAGE_DATA.projectsLogos.map((proj, idx) => {
     const isInverted = idx % 2 !== 0;
     const headerClass = isInverted ? "logo-header inverted" : "logo-header";
     const mainImgSrc = resolveAssetPath(proj.mainImage);
-    const mosaic = proj.mosaic;
+    const mosaic = proj.mosaic && typeof proj.mosaic === "object" ? proj.mosaic : null;
+    const cleanTitle = String(proj.title || "").replace(/\n/g, " ");
 
     let mosaicHtml = '';
     if (mosaic) {
-      const heroSrc = resolveAssetPath(mosaic.heroCard.src);
-      const subCardsHtml = (mosaic.subCards || []).map((card, cIdx) => {
-        const cSrc = resolveAssetPath(card.src);
-        const cardClass = card.contain ? "mosaic-card logo-subcard contain-fit" : "mosaic-card mood-subcard";
-        return `
-          <div class="${cardClass}" data-aos="zoom-in-left" data-aos-delay="${(cIdx + 1) * 110}" data-aos-duration="900" title="${card.title}" data-lightbox-src="${cSrc}">
-            <img src="${cSrc}" alt="${card.alt}" loading="lazy" decoding="async" />
+      const heroSrc = mosaic.heroCard && mosaic.heroCard.src ? resolveAssetPath(mosaic.heroCard.src) : "";
+      const validSubCards = (Array.isArray(mosaic.subCards) ? mosaic.subCards : []).filter((c) => c && c.src);
+      const validSeals = (Array.isArray(mosaic.seals) ? mosaic.seals : []).filter((s) => s && s.src);
+      const validPosts = (Array.isArray(mosaic.posts) ? mosaic.posts : []).filter((p) => p && p.src);
+
+      if (heroSrc || validSubCards.length || validSeals.length || validPosts.length) {
+        const subCardsHtml = validSubCards.map((card, cIdx) => {
+          const cSrc = resolveAssetPath(card.src);
+          const cardClass = card.contain ? "mosaic-card logo-subcard contain-fit" : "mosaic-card mood-subcard";
+          return `
+            <div class="${cardClass}" data-aos="zoom-in-left" data-aos-delay="${(cIdx + 1) * 110}" data-aos-duration="900" title="${esc(card.title || cleanTitle)}" data-lightbox-src="${esc(cSrc)}">
+              <img src="${esc(cSrc)}" alt="${esc(card.alt || card.title || cleanTitle)}" loading="lazy" decoding="async" />
+            </div>
+          `;
+        }).join('');
+
+        const dualRowHtml = (heroSrc || subCardsHtml) ? `
+          <div class="mosaic-row-dual">
+            ${heroSrc ? `
+              <div class="mosaic-card mockup-hero-card" data-aos="fade-right" data-aos-duration="950" title="${esc((mosaic.heroCard && mosaic.heroCard.title) || cleanTitle)}" data-lightbox-src="${esc(heroSrc)}">
+                <img src="${esc(heroSrc)}" alt="${esc((mosaic.heroCard && mosaic.heroCard.alt) || cleanTitle)}" loading="lazy" decoding="async" />
+              </div>
+            ` : ''}
+            ${subCardsHtml ? `<div class="mosaic-subcol">${subCardsHtml}</div>` : ''}
+          </div>
+        ` : '';
+
+        const sealsHtml = validSeals.length ? `
+          <div class="mosaic-subheading" data-aos="fade-up" data-aos-duration="800">
+            <span class="mosaic-label">${esc(mosaic.sealsHeading || 'Variantes de Marca')}</span>
+          </div>
+          <div class="mosaic-grid-seals">
+            ${validSeals.map((seal, sIdx) => {
+              const sSrc = resolveAssetPath(seal.src);
+              return `
+                <div class="mosaic-card seal-card contain-fit" data-aos="zoom-in" data-aos-delay="${sIdx * 130}" data-aos-duration="850" title="${esc(seal.title || cleanTitle)}" data-lightbox-src="${esc(sSrc)}">
+                  <img src="${esc(sSrc)}" alt="${esc(seal.alt || seal.title || cleanTitle)}" loading="lazy" decoding="async" />
+                </div>
+              `;
+            }).join('')}
+          </div>
+        ` : '';
+
+        const postsHtml = validPosts.length ? `
+          <div class="mosaic-subheading" data-aos="fade-up" data-aos-duration="800">
+            <span class="mosaic-label">${esc(mosaic.postsHeading || 'Serie Editorial & Campaña')}</span>
+          </div>
+          <div class="mosaic-grid-posts">
+            ${validPosts.map((post, pIdx) => {
+              const pSrc = resolveAssetPath(post.src);
+              return `
+                <div class="mosaic-card post-card" data-aos="zoom-in-up" data-aos-delay="${pIdx * 110}" data-aos-duration="850" title="${esc(post.title || cleanTitle)}" data-lightbox-src="${esc(pSrc)}">
+                  <img src="${esc(pSrc)}" alt="${esc(post.alt || post.title || cleanTitle)}" loading="lazy" decoding="async" />
+                </div>
+              `;
+            }).join('')}
+          </div>
+        ` : '';
+
+        mosaicHtml = `
+          <div class="nocturna-mosaic-layout">
+            ${dualRowHtml}
+            ${sealsHtml}
+            ${postsHtml}
           </div>
         `;
-      }).join('');
-
-      const sealsHtml = mosaic.seals && mosaic.seals.length ? `
-        <div class="mosaic-subheading" data-aos="fade-up" data-aos-duration="800">
-          <span class="mosaic-label">${mosaic.sealsHeading || 'Variantes de Marca'}</span>
-        </div>
-        <div class="mosaic-grid-seals">
-          ${mosaic.seals.map((seal, sIdx) => {
-            const sSrc = resolveAssetPath(seal.src);
-            return `
-              <div class="mosaic-card seal-card contain-fit" data-aos="zoom-in" data-aos-delay="${sIdx * 130}" data-aos-duration="850" title="${seal.title}" data-lightbox-src="${sSrc}">
-                <img src="${sSrc}" alt="${seal.alt}" loading="lazy" decoding="async" />
-              </div>
-            `;
-          }).join('')}
-        </div>
-      ` : '';
-
-      const postsHtml = mosaic.posts && mosaic.posts.length ? `
-        <div class="mosaic-subheading" data-aos="fade-up" data-aos-duration="800">
-          <span class="mosaic-label">${mosaic.postsHeading || 'Serie Editorial & Campaña'}</span>
-        </div>
-        <div class="mosaic-grid-posts">
-          ${mosaic.posts.map((post, pIdx) => {
-            const pSrc = resolveAssetPath(post.src);
-            return `
-              <div class="mosaic-card post-card" data-aos="zoom-in-up" data-aos-delay="${pIdx * 110}" data-aos-duration="850" title="${post.title}" data-lightbox-src="${pSrc}">
-                <img src="${pSrc}" alt="${post.alt}" loading="lazy" decoding="async" />
-              </div>
-            `;
-          }).join('')}
-        </div>
-      ` : '';
-
-      mosaicHtml = `
-        <div class="nocturna-mosaic-layout">
-          <div class="mosaic-row-dual">
-            <div class="mosaic-card mockup-hero-card" data-aos="fade-right" data-aos-duration="950" title="${mosaic.heroCard.title}" data-lightbox-src="${heroSrc}">
-              <img src="${heroSrc}" alt="${mosaic.heroCard.alt}" loading="lazy" decoding="async" />
-            </div>
-            <div class="mosaic-subcol">
-              ${subCardsHtml}
-            </div>
-          </div>
-          ${sealsHtml}
-          ${postsHtml}
-        </div>
-      `;
+      }
     }
 
     return `
-      <article class="logo-block" data-project-id="${proj.id}">
+      <article class="logo-block" data-project-id="${esc(proj.id)}">
         <!-- Encabezado con Foto y Título -->
         <div class="${headerClass}">
-          <div class="oval-photo-placeholder logo-contain" data-aos="zoom-in" data-aos-duration="950" title="Ver imagen" data-lightbox-src="${mainImgSrc}">
-            ${mainImgSrc ? `<img src="${mainImgSrc}" alt="${proj.title.replace('\n', ' ')}" loading="lazy" decoding="async" />` : '<span>Foto</span>'}
+          <div class="oval-photo-placeholder logo-contain" data-aos="zoom-in" data-aos-duration="950" ${mainImgSrc ? `title="Ver imagen" data-lightbox-src="${esc(mainImgSrc)}"` : ''}>
+            ${mainImgSrc ? `<img src="${esc(mainImgSrc)}" alt="${esc(cleanTitle)}" loading="lazy" decoding="async" />` : '<span>Foto</span>'}
           </div>
           <div class="project-editorial-info" data-aos="${isInverted ? 'fade-right' : 'fade-left'}" data-aos-delay="150" data-aos-duration="950">
-            <h3 class="editorial-title">${proj.title.replace(/\n/g, '<br>')}</h3>
-            <p class="editorial-desc">${proj.description.replace(/\n/g, '<br>')}</p>
+            <h3 class="editorial-title">${esc(proj.title || "").replace(/\n/g, '<br>')}</h3>
+            <p class="editorial-desc">${esc(proj.description || "").replace(/\n/g, '<br>')}</p>
           </div>
         </div>
         ${mosaicHtml}
@@ -456,21 +487,24 @@ function renderLogosSection() {
 function renderSocialSection() {
   const container = document.getElementById("social-container");
   if (!container || !PORTFOLIO_PAGE_DATA.projectsSocial) return;
+  const esc = escapePortfolioHtml;
 
   container.innerHTML = PORTFOLIO_PAGE_DATA.projectsSocial.map((proj, idx) => {
     const isInverted = idx % 2 === 1;
     const blockClass = isInverted ? "social-block inverted" : "social-block";
     const imgSrc = resolveAssetPath(proj.image);
     const ovalClass = proj.logoContain ? "logo-contain" : (imgSrc ? "has-image" : "");
+    const cleanTitle = String(proj.title || "").replace(/\n/g, " ");
+    const validGallery = (Array.isArray(proj.gallery) ? proj.gallery : []).filter((item) => item && item.src);
 
-    const galleryColsClass = proj.gallery && proj.gallery.length === 6 ? "social-gallery-grid cols-3" : "social-gallery-grid";
-    const galleryHtml = proj.gallery && proj.gallery.length ? `
+    const galleryColsClass = validGallery.length === 6 ? "social-gallery-grid cols-3" : "social-gallery-grid";
+    const galleryHtml = validGallery.length ? `
       <div class="${galleryColsClass}">
-        ${proj.gallery.map((item, gIdx) => {
+        ${validGallery.map((item, gIdx) => {
           const gSrc = resolveAssetPath(item.src);
           return `
-            <div class="mosaic-card social-gallery-card" data-aos="zoom-in-up" data-aos-delay="${gIdx * 100}" data-aos-duration="850" title="${item.alt}" data-lightbox-src="${gSrc}">
-              <img src="${gSrc}" alt="${item.alt}" loading="lazy" decoding="async" />
+            <div class="mosaic-card social-gallery-card" data-aos="zoom-in-up" data-aos-delay="${gIdx * 100}" data-aos-duration="850" title="${esc(item.alt || cleanTitle)}" data-lightbox-src="${esc(gSrc)}">
+              <img src="${esc(gSrc)}" alt="${esc(item.alt || cleanTitle)}" loading="lazy" decoding="async" />
             </div>
           `;
         }).join('')}
@@ -478,14 +512,14 @@ function renderSocialSection() {
     ` : '';
 
     return `
-      <div class="social-project-wrapper" data-social-id="${proj.id}">
+      <div class="social-project-wrapper" data-social-id="${esc(proj.id)}">
         <article class="${blockClass}" data-aos="${idx % 2 === 0 ? 'fade-right' : 'fade-left'}" data-aos-duration="950">
           <div class="project-editorial-info">
-            <h3 class="editorial-title">${proj.title.replace(/\n/g, '<br>')}</h3>
-            <p class="editorial-desc">${proj.description.replace(/\n/g, '<br>')}</p>
+            <h3 class="editorial-title">${esc(proj.title || "").replace(/\n/g, '<br>')}</h3>
+            <p class="editorial-desc">${esc(proj.description || "").replace(/\n/g, '<br>')}</p>
           </div>
-          <div class="oval-photo-placeholder ${ovalClass}" title="Ver imagen en grande" data-lightbox-src="${imgSrc}">
-            ${imgSrc ? `<img src="${imgSrc}" alt="${proj.title.replace('\n', ' ')}" loading="lazy" decoding="async" />` : '<span>Foto</span>'}
+          <div class="oval-photo-placeholder ${ovalClass}" ${imgSrc ? `title="Ver imagen en grande" data-lightbox-src="${esc(imgSrc)}"` : ''}>
+            ${imgSrc ? `<img src="${esc(imgSrc)}" alt="${esc(cleanTitle)}" loading="lazy" decoding="async" />` : '<span>Foto</span>'}
           </div>
         </article>
         ${galleryHtml}
@@ -529,13 +563,15 @@ function renderVideoCarousel() {
 function renderAnimationCarousel() {
   const track = document.getElementById("anim-track");
   if (!track || !PORTFOLIO_PAGE_DATA.animationProjects) return;
+  const esc = escapePortfolioHtml;
 
   track.innerHTML = PORTFOLIO_PAGE_DATA.animationProjects.map((proj, i) => {
     const videoSrc = proj.video ? resolveAssetPath(proj.video) : '';
+    const lightboxAttr = videoSrc ? `data-lightbox-video="${esc(videoSrc)}" title="Haz clic para ver en grande"` : '';
     return `
-      <div class="media-vertical-card" data-aos="flip-up" data-aos-delay="${(i % 4) * 110}" data-aos-duration="900" data-anim-id="${proj.id}" data-lightbox-video="${videoSrc}" title="Haz clic para ver en grande">
+      <div class="media-vertical-card" data-aos="flip-up" data-aos-delay="${(i % 4) * 110}" data-aos-duration="900" data-anim-id="${esc(proj.id)}" ${lightboxAttr}>
         ${videoSrc ? `
-          <video class="media-card-video" src="${videoSrc}" loop muted playsinline preload="metadata"></video>
+          <video class="media-card-video" src="${esc(videoSrc)}" loop muted playsinline preload="metadata"></video>
         ` : ''}
         <div class="media-play-badge" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
@@ -543,13 +579,15 @@ function renderAnimationCarousel() {
           </svg>
         </div>
         <div class="media-card-info">
-          <span class="media-card-cat">${proj.category} · ${proj.tool}</span>
-          <h3 class="media-card-title">${proj.title}</h3>
+          <span class="media-card-cat">${esc(proj.category || "")}${proj.tool ? ` · ${esc(proj.tool)}` : ''}</span>
+          <h3 class="media-card-title">${esc(proj.title || "")}</h3>
         </div>
       </div>
     `;
   }).join('');
 }
+
+let activeSmartVideoObserver = null;
 
 /**
  * 4.1 Observador inteligente de reproducción de videos (IntersectionObserver GPU)
@@ -557,11 +595,16 @@ function renderAnimationCarousel() {
  * Libera de inmediato los decodificadores de hardware GPU cuando las tarjetas salen de vista.
  */
 function setupSmartVideoObserver() {
+  if (activeSmartVideoObserver) {
+    activeSmartVideoObserver.disconnect();
+    activeSmartVideoObserver = null;
+  }
+
   const cards = document.querySelectorAll(".media-vertical-card");
   if (!cards.length) return;
 
   if (typeof IntersectionObserver !== "undefined") {
-    const observer = new IntersectionObserver((entries) => {
+    activeSmartVideoObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         const video = entry.target.querySelector(".media-card-video");
         if (!video) return;
@@ -586,7 +629,7 @@ function setupSmartVideoObserver() {
     });
 
     cards.forEach(card => {
-      observer.observe(card);
+      activeSmartVideoObserver.observe(card);
 
       // Reproducción inmediata en hover para máxima fluidez táctil
       card.addEventListener("mouseenter", () => {
@@ -607,6 +650,7 @@ function setupSmartVideoObserver() {
 function renderWebSection() {
   const container = document.getElementById("web-projects-container");
   if (!container || !PORTFOLIO_PAGE_DATA.webProjects) return;
+  const esc = escapePortfolioHtml;
 
   container.innerHTML = PORTFOLIO_PAGE_DATA.webProjects.map((proj, idx) => {
     const isInverted = idx % 2 === 1;
@@ -614,25 +658,36 @@ function renderWebSection() {
     const previewSrc = resolveAssetPath(proj.preview);
     const hasExternalLink = proj.link && proj.link !== "#";
     const targetAttr = hasExternalLink ? 'target="_blank" rel="noopener noreferrer"' : '';
+    const cleanTitle = String(proj.title || "").replace(/\n/g, " ");
 
     const previewCardClass = proj.previewContain ? "web-preview-card web-preview-contain" : "web-preview-card";
 
     return `
-      <article class="${blockClass}" data-aos="${idx % 2 === 0 ? 'fade-right' : 'fade-left'}" data-aos-duration="950" data-web-id="${proj.id}">
-        <div class="${previewCardClass}" title="Preview maqueta web: ${proj.title.replace('\n', ' ')}">
-          ${previewSrc ? `<img src="${previewSrc}" alt="${proj.title.replace('\n', ' ')}" loading="lazy" decoding="async" />` : ''}
+      <article class="${blockClass}" data-aos="${idx % 2 === 0 ? 'fade-right' : 'fade-left'}" data-aos-duration="950" data-web-id="${esc(proj.id)}">
+        <div class="${previewCardClass}" title="Preview maqueta web: ${esc(cleanTitle)}">
+          ${previewSrc ? `<img src="${esc(previewSrc)}" alt="${esc(cleanTitle)}" loading="lazy" decoding="async" />` : ''}
         </div>
         <div class="web-info-col">
-          <h3 class="web-title">${proj.title.replace(/\n/g, '<br>')}</h3>
-          ${proj.subtitle ? `<p class="web-subtitle">${proj.subtitle}</p>` : ''}
-          <p class="web-desc">${proj.description.replace(/\n/g, '<br>')}</p>
-          <a href="${proj.link || '#'}" ${targetAttr} class="btn-web-project" onclick="handleProjectClick(event, '${proj.id}')">
-            ${proj.buttonText || 'Ver proyecto'}
+          <h3 class="web-title">${esc(proj.title || "").replace(/\n/g, '<br>')}</h3>
+          ${proj.subtitle ? `<p class="web-subtitle">${esc(proj.subtitle)}</p>` : ''}
+          <p class="web-desc">${esc(proj.description || "").replace(/\n/g, '<br>')}</p>
+          <a href="${esc(proj.link || '#')}" ${targetAttr} class="btn-web-project" data-web-link-id="${esc(proj.id)}">
+            ${esc(proj.buttonText || 'Ver proyecto')}
           </a>
         </div>
       </article>
     `;
   }).join('');
+
+  if (!container.dataset.webLinksBound) {
+    container.dataset.webLinksBound = "1";
+    container.addEventListener("click", (e) => {
+      const btn = e.target.closest(".btn-web-project");
+      if (!btn) return;
+      const id = btn.getAttribute("data-web-link-id");
+      handleProjectClick(e, id);
+    });
+  }
 }
 
 /**
@@ -851,9 +906,11 @@ function setupPosterPreview() {
 
       const imgSrc = resolveAssetPath(data.image);
       if (lightboxImg) lightboxImg.src = imgSrc;
-      if (lightboxTitle) lightboxTitle.textContent = data.title;
-      if (lightboxSubtitle) lightboxSubtitle.textContent = `${data.subtitle} (${data.year || '2026'})`;
-      if (lightboxDesc) lightboxDesc.textContent = data.description;
+      if (lightboxTitle) lightboxTitle.textContent = data.title || "";
+      if (lightboxSubtitle) {
+        lightboxSubtitle.textContent = [data.subtitle, data.year ? `(${data.year})` : ""].filter(Boolean).join(" ");
+      }
+      if (lightboxDesc) lightboxDesc.textContent = data.description || "";
 
       lightbox.classList.add("open");
       lightbox.setAttribute("aria-hidden", "false");
@@ -1070,16 +1127,17 @@ function setupPostersCarousel() {
     pauseTemporarily(4000);
   });
 
-  // Pausar SOLO cuando el cursor pasa sobre una tarjeta de póster
-  // (para que no interfiera si el mouse simplemente está en la pantalla)
-  const posterCards = trackWrapper.querySelectorAll(".poster-card");
-  posterCards.forEach(card => {
-    card.addEventListener("mouseenter", () => {
+  // Pausar al pasar el cursor sobre cualquier tarjeta (usando delegación para sobrevivir re-renders de Supabase)
+  trackWrapper.addEventListener("mouseover", (e) => {
+    if (e.target.closest(".poster-card")) {
       isPaused = true;
-    });
-    card.addEventListener("mouseleave", () => {
+    }
+  });
+  trackWrapper.addEventListener("mouseout", (e) => {
+    const leavingCard = e.target.closest(".poster-card");
+    if (leavingCard && (!e.relatedTarget || !e.relatedTarget.closest(".poster-card"))) {
       isPaused = false;
-    });
+    }
   });
 
   // Soporte de arrastre táctil / mouse drag

@@ -312,7 +312,7 @@ BEGIN
 
     EXECUTE format('DROP POLICY IF EXISTS "Public read published %I" ON public.%I;', tbl, tbl);
     EXECUTE format(
-      'CREATE POLICY "Public read published %I" ON public.%I FOR SELECT USING (is_published = TRUE OR auth.role() = ''authenticated'');',
+      'CREATE POLICY "Public read published %I" ON public.%I FOR SELECT USING (is_published = TRUE OR auth.uid() IS NOT NULL);',
       tbl, tbl
     );
 
@@ -349,7 +349,7 @@ VALUES
     'portfolio-media',
     TRUE,
     52428800,
-    ARRAY['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/svg+xml', 'video/mp4', 'video/webm', 'video/quicktime']
+    ARRAY['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/gif', 'image/svg+xml', 'video/mp4', 'video/webm', 'video/quicktime']
   ),
   (
     'documents',

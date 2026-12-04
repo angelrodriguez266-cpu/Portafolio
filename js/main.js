@@ -84,16 +84,17 @@ document.addEventListener("DOMContentLoaded", () => {
       try {
         const liveData = await window.PortfolioSupabase.fetchHomeData();
         if (liveData) {
-          if (Array.isArray(liveData.projects) && liveData.projects.length > 0) {
+          const dbInitialized = Boolean(liveData.settings);
+          if (Array.isArray(liveData.projects) && (dbInitialized || liveData.projects.length > 0)) {
             PORTFOLIO_DATA.projects = liveData.projects;
           }
-          if (Array.isArray(liveData.skills) && liveData.skills.length > 0) {
+          if (Array.isArray(liveData.skills) && (dbInitialized || liveData.skills.length > 0)) {
             PORTFOLIO_DATA.skills = liveData.skills;
           }
-          if (Array.isArray(liveData.education) && liveData.education.length > 0) {
+          if (Array.isArray(liveData.education) && (dbInitialized || liveData.education.length > 0)) {
             PORTFOLIO_DATA.education = liveData.education;
           }
-          if (Array.isArray(liveData.experience) && liveData.experience.length > 0) {
+          if (Array.isArray(liveData.experience) && (dbInitialized || liveData.experience.length > 0)) {
             PORTFOLIO_DATA.experience = liveData.experience;
           }
           renderAllHomeSections();
@@ -229,7 +230,12 @@ function setupPageTransitions() {
     const href = link.getAttribute("href");
     if (!href) return;
 
-    if (href.includes("portafolio.html") || (href.endsWith(".html") && !href.startsWith("http"))) {
+    if (
+      href === "/portafolio" ||
+      href.startsWith("/portafolio#") ||
+      href.includes("portafolio.html") ||
+      (href.endsWith(".html") && !href.startsWith("http"))
+    ) {
       e.preventDefault();
       document.body.classList.add("page-leaving");
       setTimeout(() => {
