@@ -187,6 +187,12 @@ function applyPortfolioSettings(s) {
   const postersIntro = document.querySelector("#posters .section-intro-desc");
   if (postersIntro && s.posters_intro) postersIntro.innerHTML = toHtmlLines(s.posters_intro);
 
+  const photoSection = document.getElementById("fotografia");
+  if (photoSection && typeof s.photography_enabled === "boolean") {
+    photoSection.style.display = s.photography_enabled ? "" : "none";
+    photoSection.setAttribute("aria-hidden", s.photography_enabled ? "false" : "true");
+  }
+
   const photoIntro = document.querySelector("#fotografia .section-intro-desc");
   if (photoIntro && s.photography_intro) photoIntro.innerHTML = toHtmlLines(s.photography_intro);
 

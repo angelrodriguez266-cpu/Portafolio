@@ -633,6 +633,12 @@
               <textarea class="admin-textarea" style="min-height:80px" name="posters_intro">${escapeHtml(s.posters_intro || "")}</textarea>
             </div>
             <div class="admin-field full">
+              <label class="admin-switch-row">
+                <input type="checkbox" name="photography_enabled" ${s.photography_enabled !== false ? "checked" : ""} />
+                <span>Mostrar la sección de Fotografía en el Portafolio público</span>
+              </label>
+            </div>
+            <div class="admin-field full">
               <label class="admin-label">Texto introductorio de Fotografía</label>
               <textarea class="admin-textarea" style="min-height:80px" name="photography_intro">${escapeHtml(s.photography_intro || "")}</textarea>
             </div>
@@ -714,6 +720,7 @@
           home_cta_title: fd.get("home_cta_title") || "",
           portfolio_cta_title: fd.get("portfolio_cta_title") || "",
           posters_intro: fd.get("posters_intro") || "",
+          photography_enabled: form.querySelector('[name="photography_enabled"]').checked,
           photography_intro: fd.get("photography_intro") || "",
           is_published: true
         };
@@ -859,21 +866,104 @@
   // ============================================================================
   // 4. LISTADO DE COLECCIONES CRUD (ORDENAR, PUBLICAR/BORRADOR, EDITAR, ELIMINAR)
   // ============================================================================
+  function renderSectionVisibilityBanner(sectionKey) {
+    if (sectionKey !== "portfolio_photography") return "";
+    const isEnabled = !siteSettingsCache || siteSettingsCache.photography_enabled !== false;
+    return `
+      <div class="admin-section-toggle-card ${isEnabled ? "" : "is-disabled"}" id="photography-visibility-card">
+        <div class="admin-section-toggle-info">
+          <div class="admin-section-toggle-title">
+            <span>Visibilidad de la sección Fotografía</span>
+            <span class="admin-status-badge ${isEnabled ? "published" : "draft"}" id="photography-visibility-badge">
+              ${isEnabled ? "Activa en el portafolio" : "Desactivada (oculta)"}
+            </span>
+          </div>
+          <p class="admin-section-toggle-desc" id="photography-visibility-desc">
+            ${
+              isEnabled
+                ? "La sección de Fotografía se muestra actualmente a los visitantes en tu portafolio público."
+                : "La sección de Fotografía está oculta en tu portafolio público. Activa el interruptor cuando quieras mostrarla."
+            }
+          </p>
+        </div>
+        <label class="admin-toggle-switch" title="Activar o desactivar la sección de Fotografía">
+          <input type="checkbox" id="toggle-photography-section" ${isEnabled ? "checked" : ""} aria-label="Activar o desactivar sección de Fotografía" />
+          <span class="admin-toggle-slider"></span>
+        </label>
+      </div>
+    `;
+  }
+
+  function bindSectionVisibilityToggle(container) {
+    const toggle = container.querySelector("#toggle-photography-section");
+    if (!toggle) return;
+
+    toggle.addEventListener("change", async () => {
+      const nextValue = toggle.checked;
+      toggle.disabled = true;
+
+      try {
+        const { data, error } = await sbClient
+          .from("site_settings")
+          .upsert({ id: 1, photography_enabled: nextValue }, { onConflict: "id" })
+          .select()
+          .single();
+
+        if (error) throw error;
+        siteSettingsCache = data;
+
+        const card = container.querySelector("#photography-visibility-card");
+        const badge = container.querySelector("#photography-visibility-badge");
+        const desc = container.querySelector("#photography-visibility-desc");
+
+        if (card) card.classList.toggle("is-disabled", !nextValue);
+        if (badge) {
+          badge.className = `admin-status-badge ${nextValue ? "published" : "draft"}`;
+          badge.textContent = nextValue ? "Activa en el portafolio" : "Desactivada (oculta)";
+        }
+        if (desc) {
+          desc.textContent = nextValue
+            ? "La sección de Fotografía se muestra actualmente a los visitantes en tu portafolio público."
+            : "La sección de Fotografía está oculta en tu portafolio público. Activa el interruptor cuando quieras mostrarla.";
+        }
+
+        showToast(
+          nextValue
+            ? "Sección de Fotografía activada en el portafolio."
+            : "Sección de Fotografía ocultada del portafolio.",
+          "success"
+        );
+      } catch (err) {
+        toggle.checked = !nextValue;
+        showToast(
+          `Error al actualizar visibilidad: ${err.message || err}. Asegúrate de haber añadido la columna photography_enabled en Supabase.`,
+          "error"
+        );
+      } finally {
+        toggle.disabled = false;
+      }
+    });
+  }
+
   function renderCollectionList(sectionKey, container) {
     const schema = COLLECTION_SCHEMAS[sectionKey];
     const rows = collectionsCache[sectionKey] || [];
+    const visibilityBannerHtml = renderSectionVisibilityBanner(sectionKey);
 
     if (!rows.length) {
       container.innerHTML = `
+        ${visibilityBannerHtml}
         <div class="admin-empty-state">
           <p>Aún no hay registros en <strong>${escapeHtml(schema.title)}</strong>.</p>
           <p style="margin-top:0.5rem;font-size:0.84rem;">Usa el botón "+ Nuevo elemento" arriba a la derecha para crear el primero.</p>
         </div>
       `;
+      bindSectionVisibilityToggle(container);
       return;
     }
 
     container.innerHTML = `
+      ${visibilityBannerHtml}
       <div class="admin-records-list">
         ${rows
           .map((row, idx) => {
@@ -927,6 +1017,8 @@
           .join("")}
       </div>
     `;
+
+    bindSectionVisibilityToggle(container);
 
     container.querySelectorAll("[data-action]").forEach((btn) => {
       btn.addEventListener("click", async () => {

@@ -60,6 +60,7 @@ CREATE TABLE IF NOT EXISTS public.site_settings (
   portfolio_hero_photo_url TEXT DEFAULT 'images/fotoportafolio.jpeg',
   posters_badge TEXT DEFAULT 'Formato 50 × 70 cm · Proporción 5:7',
   posters_intro TEXT DEFAULT 'Colección de pósteres que fusiona música, anime y cultura urbana mediante una estética underground. A través de collages, texturas desgastadas, colores intensos y tipografías experimentales, cada pieza expresa la identidad y actitud de sus protagonistas con un estilo visual único.',
+  photography_enabled BOOLEAN NOT NULL DEFAULT TRUE,
   photography_badge TEXT DEFAULT 'Archivo Visual · Captura Original',
   photography_intro TEXT DEFAULT 'Selección de fotografías originales capturadas por mí, explorando luz, composición, narrativa urbana y retratos con una mirada estética personal.',
   -- Llamados a la Acción (CTA) y Footer
@@ -82,6 +83,10 @@ CREATE TABLE IF NOT EXISTS public.site_settings (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+-- Migración idempotente para bases ya creadas
+ALTER TABLE public.site_settings
+  ADD COLUMN IF NOT EXISTS photography_enabled BOOLEAN NOT NULL DEFAULT TRUE;
 
 -- 2.2 PROYECTOS DESTACADOS EN HOME (Cuadrícula principal + modal con collage)
 CREATE TABLE IF NOT EXISTS public.featured_projects (
