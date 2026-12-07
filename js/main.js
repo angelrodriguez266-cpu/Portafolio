@@ -73,10 +73,11 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }, "setupCarousel (experience)");
 
-  // 9. MODALES DE PROYECTOS Y EXPERIENCIA + COPIAR EMAIL
+  // 9. MODALES DE PROYECTOS Y EXPERIENCIA + COPIAR EMAIL + DESCARGA CV PDF INTERACTIVO
   safeRun(setupProjectModalEvents, "setupProjectModalEvents");
   safeRun(setupExperienceModalEvents, "setupExperienceModalEvents");
   safeRun(setupEmailCopy, "setupEmailCopy");
+  safeRun(setupInteractiveCVDownload, "setupInteractiveCVDownload");
 
   // 10. HIDRATACIÓN EN TIEMPO REAL DESDE SUPABASE
   if (hasSupabase) {
@@ -609,6 +610,57 @@ function setupEmailCopy() {
         showToast("¡Correo copiado al portapapeles!");
       }).catch(() => {});
     }
+  });
+}
+
+/**
+ * Generación y descarga bajo demanda del CV Interactivo (PDF nativo/vectorial)
+ */
+function setupInteractiveCVDownload() {
+  const triggers = document.querySelectorAll(".cv-download-trigger");
+  if (!triggers.length) return;
+
+  let isGenerating = false;
+
+  const setLoadingState = (loading) => {
+    triggers.forEach((btn) => {
+      const label = btn.querySelector(".cv-btn-label");
+      if (!btn.dataset.defaultLabel && label) {
+        btn.dataset.defaultLabel = label.textContent.trim();
+      }
+      btn.disabled = loading;
+      btn.classList.toggle("is-loading", loading);
+      btn.setAttribute("aria-busy", loading ? "true" : "false");
+      if (label) {
+        label.textContent = loading
+          ? "Generando PDF..."
+          : btn.dataset.defaultLabel || "Descargar CV Interactivo (PDF)";
+      }
+    });
+  };
+
+  triggers.forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      if (isGenerating) return;
+      if (!window.PortfolioCVPdf || typeof window.PortfolioCVPdf.generateAndDownloadInteractiveCV !== "function") {
+        showToast("El generador de PDF no está disponible en este momento.");
+        return;
+      }
+
+      isGenerating = true;
+      setLoadingState(true);
+
+      try {
+        const filename = await window.PortfolioCVPdf.generateAndDownloadInteractiveCV();
+        showToast(`¡Descargado: ${filename}!`);
+      } catch (err) {
+        console.error("[CV PDF] Error al generar el PDF interactivo:", err);
+        showToast("No se pudo generar el PDF. Inténtalo nuevamente.");
+      } finally {
+        isGenerating = false;
+        setLoadingState(false);
+      }
+    });
   });
 }
 

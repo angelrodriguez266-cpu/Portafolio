@@ -195,6 +195,9 @@ const PortfolioComponents = {
   // 5.2 Aplicar configuración global de Supabase (site_settings) al DOM de index.html
   applySiteSettings: function(s) {
     if (!s) return;
+    if (typeof window !== "undefined") {
+      window.__LATEST_SITE_SETTINGS__ = s;
+    }
 
     const toHtmlLines = (txt) =>
       String(txt || "")
@@ -254,16 +257,15 @@ const PortfolioComponents = {
     }
     this.setupPhotos();
 
-    const cvActions = document.getElementById("hero-cv-actions");
     const cvBtn = document.getElementById("hero-cv-download-btn");
     const cvBtnText = document.getElementById("hero-cv-btn-text");
-    if (cvActions && cvBtn) {
+    if (cvBtn) {
       if (s.cv_pdf_url && s.cv_pdf_url.trim() !== "") {
         cvBtn.href = s.cv_pdf_url.trim();
-        if (cvBtnText) cvBtnText.textContent = s.cv_button_text || "Descargar CV";
-        cvActions.style.display = "flex";
+        if (cvBtnText) cvBtnText.textContent = s.cv_button_text || "Ver PDF adjunto";
+        cvBtn.style.display = "inline-flex";
       } else {
-        cvActions.style.display = "none";
+        cvBtn.style.display = "none";
       }
     }
 

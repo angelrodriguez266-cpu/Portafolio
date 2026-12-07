@@ -98,6 +98,15 @@ function copySupabaseVendorBundle() {
   } else {
     console.warn("[Build] Aviso: bundle UMD local no encontrado en node_modules, se usará fallback CDN.");
   }
+
+  const pdfmakeSource = path.join(ROOT, "node_modules", "pdfmake", "build", "pdfmake.min.js");
+  if (fs.existsSync(pdfmakeSource)) {
+    const pdfDest = path.join(vendorDir, "pdfmake.min.js");
+    fs.copyFileSync(pdfmakeSource, pdfDest);
+    console.log("[Build] Motor pdfmake copiado en js/vendor/pdfmake.min.js");
+  } else {
+    console.warn("[Build] Aviso: pdfmake.min.js no encontrado en node_modules.");
+  }
 }
 
 function validateJavaScriptSyntax() {

@@ -1722,16 +1722,79 @@ body.intro-revealing .scroll-progress-bar {
    16. BOTÓN DESCARGAR CV (PDF), SKELETON LOADERS & BANNER DE ESTADO CMS
    ========================================================================== */
 .hero-cv-actions {
-  margin-top: 0.4rem;
+  margin-top: 1.5rem;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.85rem;
+  align-items: center;
+  gap: 0.9rem 1.15rem;
 }
 
 .hero-cv-btn {
-  gap: 0.55rem;
-  padding: 0.82rem 1.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.88rem 1.75rem;
   font-size: 0.95rem;
+}
+
+.contact-cv-btn {
+  margin-top: 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.8rem 1.5rem;
+  font-size: 0.92rem;
+}
+
+.hero-cv-secondary-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background-color: rgba(255, 255, 255, 0.04);
+  transition: color var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.hero-cv-secondary-link:hover {
+  color: var(--white);
+  border-color: rgba(0, 169, 199, 0.55);
+  background-color: rgba(0, 169, 199, 0.12);
+}
+
+.cv-download-trigger .cv-btn-spinner {
+  display: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2.2px solid currentColor;
+  border-top-color: transparent;
+  animation: cvBtnSpin 0.72s linear infinite;
+  flex-shrink: 0;
+}
+
+.cv-download-trigger.is-loading {
+  opacity: 0.85;
+  cursor: wait;
+  pointer-events: none;
+}
+
+.cv-download-trigger.is-loading .cv-btn-icon {
+  display: none;
+}
+
+.cv-download-trigger.is-loading .cv-btn-spinner {
+  display: inline-block;
+}
+
+@keyframes cvBtnSpin {
+  to { transform: rotate(360deg); }
 }
 
 @media (max-width: 868px) {
